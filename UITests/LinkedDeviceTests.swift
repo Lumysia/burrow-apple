@@ -16,6 +16,13 @@ final class LinkedDeviceTests: XCTestCase {
         let link = app.buttons["Link to My Other Device"]
         XCTAssertTrue(link.waitForExistence(timeout: 30))
         link.tap()
+        let name = app.textFields["Name of this device"]
+        XCTAssertTrue(name.waitForExistence(timeout: 10))
+        name.tap()
+        name.press(forDuration: 1.2)
+        if app.menuItems["Select All"].waitForExistence(timeout: 2) { app.menuItems["Select All"].tap() }
+        name.typeText(XCUIKeyboardKey.delete.rawValue)
+        name.typeText("Test Phone")
         app.buttons["Show Linking Code"].tap()
         let code = app.staticTexts["linking-code"]
         XCTAssertTrue(code.waitForExistence(timeout: 60), "this device shows a code for the keeper")

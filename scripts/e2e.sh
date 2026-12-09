@@ -49,7 +49,14 @@ TEST_RUNNER_BURROW_E2E_DIR="$exchange" xcodebuild -project "$root/Burrow.xcodepr
 wait_for "$exchange/code" 600
 "$burrow" device "$work/keeper" link "$(cat "$exchange/code")" > "$work/link.json"
 wait_for "$exchange/linked" 180
-"$burrow" devices "$work/keeper" > "$work/devices.json"
+named=
+for _ in $(seq 1 60); do
+    "$burrow" devices "$work/keeper" > "$work/devices.json"
+    if grep -q '"Test Phone"' "$work/devices.json"; then named=1; break; fi
+    sleep 2
+done
+echo "e2e: the keeper's device list: $(tr -d '\n' < "$work/devices.json" | cut -c1-600)"
+[ -n "$named" ] || { echo "e2e: the keeper never saw the name typed on the new device" >&2; exit 1; }
 retry "$burrow" send "$work/friend" "$person" Hello from a friend > /dev/null
 wait_for "$exchange/sent" 300
 answered=
