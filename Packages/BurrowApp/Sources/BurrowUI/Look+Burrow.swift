@@ -4,7 +4,7 @@ import BurrowModel
 extension Look {
     public static let burrow = Look(
         scheme: "burrow",
-        fields: Fields(preset: "circle.preset", color: "circle.color", nickname: "circle.nickname", favorite: "circle.favorite"),
+        fields: Fields(nickname: "circle.nickname", favorite: "circle.favorite", formerAnimal: "circle.preset", formerColor: "circle.color"),
         presets: animals,
         backgrounds: [
             "#F7C8C8", "#F9D9B5", "#F6ECB0", "#CDEBC0", "#B9E4DD", "#BFDDF5",

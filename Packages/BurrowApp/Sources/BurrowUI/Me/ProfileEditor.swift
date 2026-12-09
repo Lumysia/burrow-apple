@@ -35,7 +35,7 @@ struct ProfileEditor: View {
                 }
                 if hasPicture {
                     Button("Use an Animal Instead", systemImage: "pawprint", role: .destructive) {
-                        Task { await circle.setAvatar(preset: preset ?? circle.look.preset(forKey: circle.me?.id ?? "")) }
+                        Task { await circle.setAvatar(preset: preset ?? Look.animal(forKey: circle.me?.id ?? "")) }
                     }
                 }
             }
