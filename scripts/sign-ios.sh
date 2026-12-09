@@ -9,7 +9,7 @@ app=${1:?usage: sign-ios.sh <app>}
 : "${SIGNING_P12:?}" "${SIGNING_P12_PASSWORD_FILE:?}" "${SIGNING_PROFILE:?}"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-security cms -D -i "$SIGNING_PROFILE" > "$work/profile.plist"
+openssl smime -inform der -verify -noverify -in "$SIGNING_PROFILE" -out "$work/profile.plist" 2> /dev/null
 bundle=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Info.plist")
 executable=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Info.plist")
 team=$(/usr/libexec/PlistBuddy -c 'Print :TeamIdentifier:0' "$work/profile.plist")
