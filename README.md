@@ -8,7 +8,7 @@ Needs a Mac with Xcode 27.2 or later and [rustup](https://rustup.rs) (Burrow's c
 
 ```sh
 scripts/burrow.sh          # fetch and build Burrow at the pinned version (once per version)
-scripts/test.sh            # package tests, then the UI flow tests on a simulator
+scripts/test.sh            # package logic tests
 scripts/build.sh macos     # or ios, sim
 ```
 

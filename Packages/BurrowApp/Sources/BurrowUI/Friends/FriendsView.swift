@@ -74,7 +74,8 @@ struct FriendsView: View {
                     Button("Add Friend", systemImage: "person.badge.plus") { router.sheet = .addFriend }
                 }
             }
-            .refreshable { await circle.reload() }
+            .refreshable { await circle.refreshNow() }
+            .overlay(alignment: .bottom) { ReachingBanner() }
         } detail: {
             NavigationStack {
                 if let id = router.friend, let person = circle.person(id) {
@@ -132,7 +133,7 @@ struct PresenceText: View {
 
     var body: some View {
         switch person.status {
-        case .online, .playing: Text("Online")
+        case .online, .active: Text("Online")
         case .offline:
             if let seen = person.lastSeen {
                 Text("Seen \(seen, format: .relative(presentation: .named))")

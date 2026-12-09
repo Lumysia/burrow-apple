@@ -105,6 +105,9 @@ struct OwnCodeSection: View {
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, 8)
+            NavigationLink { InvitesView() } label: {
+                Label("Invite Links", systemImage: "link")
+            }
         } header: {
             Text("Your friend code")
         } footer: {

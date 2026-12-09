@@ -3,7 +3,7 @@ import BurrowModel
 
 struct LinkThisDeviceView: View {
     @EnvironmentObject private var circle: FriendsCircle
-    @State private var name = FriendsCircle.deviceLabel
+    @State private var name = FriendsCircle.appDeviceLabel
     @State private var started = false
 
     var body: some View {
@@ -30,7 +30,7 @@ struct LinkThisDeviceView: View {
                     Button {
                         started = true
                         Task {
-                            await circle.linkThisDevice(name: name)
+                            await circle.linkAndJoin(name: name)
                             started = false
                         }
                     } label: {
@@ -59,6 +59,7 @@ private struct OfferSection: View {
                     if let qr = PlatformImage.qr(linking.link) {
                         qr.resizable().scaledToFit().frame(maxWidth: 220)
                             .accessibilityLabel("Linking code as a QR code")
+                            .accessibilityValue(linking.link)
                     }
                     Text(linking.code)
                         .font(.title2.monospaced().bold())

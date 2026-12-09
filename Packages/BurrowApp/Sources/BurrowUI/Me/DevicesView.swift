@@ -32,6 +32,9 @@ struct DevicesView: View {
             if circle.keeper {
                 Section {
                     Button("Add a Device", systemImage: "plus") { router.sheet = .addDevice("") }
+                    NavigationLink("Restore the Recovery Key") { RestoreRootView() }
+                } footer: {
+                    Text("Restore the recovery key only if a handover to another keeper was cut short and this device says it lost its key.")
                 }
             }
             Section {
@@ -188,5 +191,37 @@ struct AddDeviceView: View {
         }
         .presentationSizing(.form)
         .interactiveDismissDisabled(started)
+    }
+}
+
+struct RestoreRootView: View {
+    @EnvironmentObject private var circle: FriendsCircle
+    @Environment(\.dismiss) private var dismiss
+    @State private var phrase = ""
+
+    var body: some View {
+        Form {
+            Section {
+                TextEditor(text: $phrase)
+                    .frame(minHeight: 120)
+                    .autocorrectionDisabled()
+                    .accessibilityLabel("Recovery phrase")
+            } footer: {
+                Text("Type the 24 words you wrote down when you created your identity.")
+            }
+            Section {
+                Button("Restore") {
+                    Task {
+                        await circle.restoreRoot(phrase: phrase)
+                        if circle.notice == nil { dismiss() }
+                    }
+                }
+                .disabled(phrase.split(whereSeparator: \.isWhitespace).count != 24)
+            } footer: {
+                if let notice = circle.notice { Text(NoticeError(notice).errorDescription ?? "").foregroundStyle(.red) }
+            }
+        }
+        .formStyle(.grouped)
+        .navigationTitle("Recovery Key")
     }
 }

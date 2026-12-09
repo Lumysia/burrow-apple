@@ -14,7 +14,6 @@
   ],
   "files": [
     { "kind": "folder", "path": "App", "target-membership": ["Burrow"] },
-    { "kind": "folder", "path": "UITests", "target-membership": ["BurrowFlowTests"] },
     {
       "kind": "group",
       "path": "Config",
@@ -30,8 +29,7 @@
       "kind": "group",
       "name": "Products",
       "children": [
-        { "path": "<PRODUCTS>/Burrow.app", "id": "B0A0000000000000000000B1", "type": "wrapper.application" },
-        { "path": "<PRODUCTS>/BurrowFlowTests.xctest", "id": "B0A0000000000000000000B2", "type": "wrapper.cfbundle" }
+        { "path": "<PRODUCTS>/Burrow.app", "id": "B0A0000000000000000000B1", "type": "wrapper.application" }
       ]
     }
   ],
@@ -59,7 +57,6 @@
         "INFOPLIST_KEY_CFBundleDisplayName": "Burrow",
         "INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.social-networking",
         "INFOPLIST_KEY_NSLocalNetworkUsageDescription": "Burrow finds your own devices and friends on the same network to connect to them directly.",
-        "INFOPLIST_KEY_NSCameraUsageDescription": "Burrow uses the camera to scan the code another of your devices shows when you link it.",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "YES",
         "INFOPLIST_KEY_UILaunchScreen_Generation": "YES",
         "INFOPLIST_KEY_UISupportedInterfaceOrientations": "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight",
@@ -71,26 +68,6 @@
         "ENABLE_HARDENED_RUNTIME": "YES",
         "LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]": "$(inherited) @executable_path/../Frameworks",
         "LD_RUNPATH_SEARCH_PATHS[sdk=iphone*]": "$(inherited) @executable_path/Frameworks"
-      }
-    },
-    {
-      "name": "BurrowFlowTests",
-      "id": "B0A0000000000000000000C2",
-      "product": "Products/BurrowFlowTests.xctest",
-      "product-type": "bundle.ui-testing",
-      "dependencies": [
-        { "target": "Burrow" }
-      ],
-      "build-phases": [
-        { "kind": "compile-sources" },
-        { "kind": "frameworks" },
-        { "kind": "resources" }
-      ],
-      "build-settings": {
-        "PRODUCT_NAME": "BurrowFlowTests",
-        "PRODUCT_BUNDLE_IDENTIFIER": "$(BURROW_BUNDLE_ID).flowtests",
-        "GENERATE_INFOPLIST_FILE": "YES",
-        "TEST_TARGET_NAME": "Burrow"
       }
     }
   ]

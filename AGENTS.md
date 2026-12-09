@@ -14,7 +14,7 @@ Keep this list true when the layout changes.
 ## Checks
 
 - `swift test` in each package under `Packages/`.
-- `xcodebuild` builds of the app for iOS and macOS, and the UI flow tests.
+- `xcodebuild` builds of the app for iOS and macOS.
 - The exact commands live in `scripts/` and in CI; keep this section pointing at them.
 
 ## Design rules
@@ -26,7 +26,7 @@ Keep this list true when the layout changes.
 - **One source for every platform.** One set of views adapts to the size class and platform idiom (`NavigationSplitView`, toolbars, sheets, menus). `#if os(...)` only where the operating system's API itself differs (for example, menu bar commands, `UIApplication` versus `NSApplication`), never to give a platform different behaviour.
 - **Changes are pushed, not polled.** Views update from Burrow's events through `BurrowModel`'s observable state. No timers that re-read state.
 - **Native first.** System controls, typography, materials, SF Symbols, Dynamic Type, keyboard navigation and drag and drop on Mac and iPad, context menus, swipe actions, share sheet, Photos and Files pickers, notifications with replies. A custom control only where the system has none.
-- **Every flow has a test.** A user flow (creating an identity, linking a device, adding a friend, sending, editing and deleting a message, creating a group, posting a moment) has a test at the cheapest level that can see it: view-state tests in the packages first, a UI test only for what needs the screen.
+- **Every flow has a test.** A user flow (creating an identity, linking a device, adding a friend, sending, editing and deleting a message, creating a group, posting a moment) has a logic test in the packages (view state, the model's rules). There are no UI tests, screenshots or simulator flows: the maintainer is the UI tester and checks the app by hand on real devices.
 
 ## Working on the project
 
@@ -74,10 +74,11 @@ Do the work yourself by default: design, code, fixes and review. Hand off only s
 - Keep the app target thin; view state and views live in the local packages.
 - Don't hand-edit `project.pbxproj`. Use folder-synchronized groups or the project generator the repo uses, so adding a file never touches the project file.
 - Apple frameworks before third-party code. Dependencies come through Swift Package Manager only, pinned, each recorded in `docs/decisions.md` with its licence and reason.
-- Unit tests use Swift Testing; UI tests (XCUITest) only for what needs the screen, kept few.
+- Tests use Swift Testing, in the packages only. No XCUITest target, no simulator runs.
+- An install is build, sign and push, with only the package tests before it. Nothing slower stands between the maintainer and an install.
 - Nothing about signing goes in the repo: no team ID, certificates, profiles or keys. Signing settings come from an untracked `Local.xcconfig`; `Local.xcconfig.example` is committed.
 - Every permission has an honest usage string, and the privacy manifest lists every required-reason API the app and its packages use, updated in the same change that adds the API.
-- The UI works with Dynamic Type up to the accessibility sizes, in light and dark mode, with VoiceOver labels on every control, on the smallest and largest supported iPhone, on iPad in every multitasking size, and in resizable Mac windows. After UI work, run it and look at screenshots before reporting.
+- The UI works with Dynamic Type up to the accessibility sizes, in light and dark mode, with VoiceOver labels on every control, on the smallest and largest supported iPhone, on iPad in every multitasking size, and in resizable Mac windows. After UI work, say what changed on screen so the maintainer can check it by hand.
 - The minimum OS versions are a recorded decision in `docs/decisions.md`.
 
 ## Git

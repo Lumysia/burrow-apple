@@ -4,6 +4,7 @@ import BurrowModel
 struct MainView: View {
     @EnvironmentObject private var circle: FriendsCircle
     @Environment(Router.self) private var router
+    @AppStorage(MomentsView.seenKey) private var momentsSeen: Double = 0
 
     var body: some View {
         @Bindable var router = router
@@ -17,6 +18,11 @@ struct MainView: View {
                 FriendsView()
             }
             .badge(circle.list.requests.count)
+
+            Tab("Moments", systemImage: "sparkles.rectangle.stack", value: Router.Tab.moments) {
+                MomentsView()
+            }
+            .badge(circle.newMoments(since: momentsSeen))
 
             Tab("Me", systemImage: "person.crop.circle", value: Router.Tab.me) {
                 MeView()
@@ -33,6 +39,7 @@ struct MainView: View {
             case .invite(let link): InviteView(link: link)
             case .addDevice(let code): AddDeviceView(code: code)
             case .newGroup: NewGroupView()
+            case .newMoment: NewMomentView()
             }
         }
         .alert(isPresented: noticeShown, error: circle.notice.map(NoticeError.init)) {}

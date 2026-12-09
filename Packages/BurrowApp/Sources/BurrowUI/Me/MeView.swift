@@ -53,8 +53,10 @@ struct SettingsSections: View {
                 Label("Devices", systemImage: "laptopcomputer.and.iphone")
                     .badge(circle.devices.count)
             }
+            NavigationLink { NotificationsView() } label: { Label("Notifications", systemImage: "bell.badge") }
             NavigationLink { PrivacyView() } label: { Label("Privacy", systemImage: "hand.raised") }
             NavigationLink { NetworkView() } label: { Label("Network", systemImage: "network") }
+            NavigationLink { StorageView() } label: { Label("Storage", systemImage: "internaldrive") }
             NavigationLink { AboutView() } label: { Label("About", systemImage: "info.circle") }
         }
     }

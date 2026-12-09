@@ -4,13 +4,14 @@ import Observation
 @Observable
 @MainActor
 public final class Router {
-    public enum Tab: String, Hashable, Sendable { case chats, friends, me, search }
+    public enum Tab: String, Hashable, Sendable { case chats, friends, moments, me, search }
 
     public enum Sheet: Identifiable, Hashable, Sendable {
         case addFriend
         case invite(String)
         case addDevice(String)
         case newGroup
+        case newMoment
 
         public var id: Self { self }
     }

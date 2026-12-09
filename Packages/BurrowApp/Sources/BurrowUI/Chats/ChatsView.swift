@@ -10,12 +10,12 @@ struct ChatsView: View {
         @Bindable var router = router
         NavigationSplitView {
             List(selection: $router.conversation) {
-                ForEach(circle.chatList) { chat in
+                ForEach(circle.visibleChats) { chat in
                     ConversationRow(chat: chat)
                         .tag(chat.person)
                         .contextMenu { menu(for: chat) }
                         .swipeActions(edge: .trailing) {
-                            Button("Clear", systemImage: "trash", role: .destructive) { clearing = chat.person }
+                            Button("Delete", systemImage: "trash", role: .destructive) { clearing = chat.person }
                         }
                         .swipeActions(edge: .leading) {
                             if let friend = circle.person(chat.person) {
@@ -28,7 +28,7 @@ struct ChatsView: View {
                 }
             }
             .overlay {
-                if circle.chatList.isEmpty {
+                if circle.visibleChats.isEmpty {
                     ContentUnavailableView("No Chats Yet", systemImage: "bubble.left.and.bubble.right",
                                            description: Text("Start one from a friend, or make a group."))
                 }
@@ -42,9 +42,10 @@ struct ChatsView: View {
                     }
                 }
             }
-            .refreshable { await circle.reload() }
-            .confirmationDialog("Clear this conversation on all your devices?", isPresented: clearingShown, titleVisibility: .visible) {
-                Button("Clear Conversation", role: .destructive) {
+            .refreshable { await circle.refreshNow() }
+            .overlay(alignment: .bottom) { ReachingBanner() }
+            .confirmationDialog("Delete this conversation on all your devices?", isPresented: clearingShown, titleVisibility: .visible) {
+                Button("Delete Conversation", role: .destructive) {
                     if let clearing { Task { await circle.clearConversation(clearing) } }
                 }
             }
@@ -65,7 +66,10 @@ struct ChatsView: View {
                 Task { await circle.setMuted(!friend.muted, for: friend) }
             }
         }
-        Button("Clear Conversation", systemImage: "trash", role: .destructive) { clearing = chat.person }
+        if let friend = circle.person(chat.person), !circle.list.friends.contains(where: { $0.id == friend.id }) {
+            Button("Block", systemImage: "hand.raised", role: .destructive) { Task { await circle.perform(.block, on: friend) } }
+        }
+        Button("Delete Conversation", systemImage: "trash", role: .destructive) { clearing = chat.person }
     }
 
     private var clearingShown: Binding<Bool> {
@@ -91,7 +95,14 @@ struct ConversationRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            if let group = circle.group(chat.person) {
+            if circle.isSavedMessages(chat.person) {
+                Image(systemName: "bookmark.fill")
+                    .font(.system(size: 20, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .frame(width: 44, height: 44)
+                    .background(Color.accentColor.gradient, in: .circle)
+                    .accessibilityHidden(true)
+            } else if let group = circle.group(chat.person) {
                 GroupAvatar(group: group, size: 44)
             } else {
                 AvatarView(person: circle.person(chat.person), size: 44)
@@ -128,17 +139,28 @@ struct ConversationRow: View {
     }
 
     private var lastLine: String {
-        guard let last = chat.last else { return "" }
+        guard let last = chat.last else {
+            return circle.isSavedMessages(chat.person) ? String(localized: "Notes, links and files for yourself, on all your devices") : ""
+        }
         if last.retracted { return String(localized: "Message deleted") }
         let text = FriendsCircle.preview(text: last.text, attachments: last.attachments.map(\.mime))
-        if last.mine { return String(localized: "You: \(text)") }
+        if last.mine && !circle.isSavedMessages(chat.person) { return String(localized: "You: \(text)") }
         if circle.group(chat.person) != nil { return "\(circle.displayName(of: last.author)): \(text)" }
         return text
     }
 }
 
-extension FriendsCircle {
-    func title(of conversation: String) -> String {
-        group(conversation)?.name ?? displayName(of: conversation)
+struct ReachingBanner: View {
+    @EnvironmentObject private var circle: FriendsCircle
+
+    var body: some View {
+        if circle.reaching {
+            Label("Still reaching your devices and friends…", systemImage: "antenna.radiowaves.left.and.right")
+                .font(.footnote)
+                .padding(.horizontal, 14).padding(.vertical, 8)
+                .glassEffect(.regular, in: .capsule)
+                .padding(.bottom, 12)
+                .transition(.move(edge: .bottom).combined(with: .opacity))
+        }
     }
 }

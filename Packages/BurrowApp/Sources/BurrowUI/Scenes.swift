@@ -63,6 +63,9 @@ public struct BurrowCommands: Commands {
             Button("Add Friend") { router?.sheet = .addFriend }
                 .keyboardShortcut("f", modifiers: [.command, .shift])
                 .disabled(router == nil)
+            Button("New Moment") { router?.sheet = .newMoment }
+                .keyboardShortcut("m", modifiers: [.command, .shift])
+                .disabled(router == nil)
         }
         CommandGroup(after: .textEditing) {
             Button("Search") { router?.tab = .search }
@@ -72,7 +75,8 @@ public struct BurrowCommands: Commands {
         CommandMenu("Go") {
             Button("Chats") { router?.tab = .chats }.keyboardShortcut("1", modifiers: .command)
             Button("Friends") { router?.tab = .friends }.keyboardShortcut("2", modifiers: .command)
-            Button("Me") { router?.tab = .me }.keyboardShortcut("3", modifiers: .command)
+            Button("Moments") { router?.tab = .moments }.keyboardShortcut("3", modifiers: .command)
+            Button("Me") { router?.tab = .me }.keyboardShortcut("4", modifiers: .command)
         }
     }
 }
