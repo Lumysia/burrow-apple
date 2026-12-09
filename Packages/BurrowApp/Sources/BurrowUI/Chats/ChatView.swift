@@ -82,8 +82,10 @@ struct ChatView: View {
         .navigationBarTitleDisplayMode(.inline)
         #endif
         .toolbar {
-            ToolbarItem(placement: .primaryAction) {
-                Button("Details", systemImage: "info.circle") { details = true }
+            if !circle.isSavedMessages(conversation) {
+                ToolbarItem(placement: .primaryAction) {
+                    Button("Details", systemImage: "info.circle") { details = true }
+                }
             }
         }
         .sheet(isPresented: $details) {
