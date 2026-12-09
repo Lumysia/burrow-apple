@@ -1,11 +1,11 @@
 #!/bin/bash
 # Runs the package tests on this Mac, then the UI flow tests on a fresh iOS simulator (SIMULATOR: a device name prefix,
 # default the first iPhone), keeping screenshots in the result bundle.
-#   scripts/test.sh [--no-ui]
+#   scripts/test.sh [--no-ui|--ui-only]
 set -euo pipefail
 source "$(dirname "$0")/env.sh"
 "$root/scripts/burrow.sh"
-swift test --package-path "$root/Packages/BurrowApp" --scratch-path "$build/spm-tests"
+[ "${1:-}" = "--ui-only" ] || swift test --package-path "$root/Packages/BurrowApp" --scratch-path "$build/spm-tests"
 [ "${1:-}" = "--no-ui" ] && exit 0
 simulator=$(xcrun simctl list devices available -j | python3 -c '
 import json, sys
