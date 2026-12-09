@@ -20,8 +20,8 @@ let package = Package(
         .target(
             name: "BurrowUI",
             dependencies: [
-                .product(name: "BurrowModel", package: "BurrowKit"),
-                .product(name: "BurrowKit", package: "BurrowKit")
+                .product(name: "BurrowModel", package: "apple"),
+                .product(name: "BurrowKit", package: "apple")
             ]
         ),
         .testTarget(name: "BurrowUITests", dependencies: ["BurrowUI"])
