@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      apple: ${{ steps.filter.outputs.apple }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dorny/paths-filter@v4
+        id: filter
+        with:
+          filters: |
+            apple:
+              - 'App/**'
+              - 'UITests/**'
+              - 'Packages/**'
+              - 'Config/**'
+              - 'Burrow.xcodeproj/**'
+              - 'scripts/**'
+              - 'BURROW_VERSION'
+              - '.github/workflows/ci.yml'
+
+  apple:
+    needs: changes
+    if: needs.changes.outputs.apple == 'true'
+    runs-on: xcode-27
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - name: Burrow at the pinned version
+        uses: actions/cache@v6
+        with:
+          path: build/local/burrow
+          key: burrow-${{ hashFiles('BURROW_VERSION') }}
+      - name: Packages and derived data
+        uses: actions/cache@v6
+        with:
+          path: |
+            build/local/spm-tests
+            build/local/spm-clones
+            build/local/dd-sim
+          key: build-${{ hashFiles('BURROW_VERSION', 'Packages/**/Package.swift', 'Burrow.xcodeproj/project.xcproj') }}
+          restore-keys: build-${{ hashFiles('BURROW_VERSION') }}
+      - run: scripts/test.sh
+      - run: scripts/build.sh macos

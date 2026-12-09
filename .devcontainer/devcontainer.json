@@ -1,0 +1,11 @@
+{
+  "name": "Burrow app packages",
+  "image": "swift:6.2-noble",
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "customizations": {
+    "vscode": { "extensions": ["swiftlang.swift-vscode"] }
+  }
+}
