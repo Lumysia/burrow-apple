@@ -44,7 +44,10 @@ struct MessageRow: View {
                 .padding(.horizontal, 14).padding(.vertical, 9)
                 .background(.fill.tertiary, in: .rect(cornerRadius: 18))
         } else {
-            VStack(alignment: .leading, spacing: 6) {
+            VStack(alignment: message.mine ? .trailing : .leading, spacing: 6) {
+                if let reply = message.replyTo {
+                    ReplyQuote(id: reply, conversation: conversation)
+                }
                 ForEach(message.attachments) { attachment in
                     AttachmentView(attachment: attachment, from: message.author, mine: message.mine)
                 }
@@ -92,6 +95,7 @@ struct MessageRow: View {
 
     @ViewBuilder private var menu: some View {
         if !message.retracted {
+            Button("Reply", systemImage: "arrowshape.turn.up.left") { draft.reply(to: message) }
             if !message.text.isEmpty {
                 Button("Copy", systemImage: "doc.on.doc") { Pasteboard.copy(message.text) }
             }
@@ -105,5 +109,34 @@ struct MessageRow: View {
         Button("Delete for Me", systemImage: "trash", role: .destructive) {
             Task { await circle.deleteForMe([message], in: conversation) }
         }
+    }
+}
+
+struct ReplyQuote: View {
+    @EnvironmentObject private var circle: FriendsCircle
+    var id: String
+    var conversation: String
+
+    var body: some View {
+        let original = circle.messages(with: conversation).first { $0.id == id }
+        HStack(spacing: 8) {
+            Capsule().fill(.tint).frame(width: 3)
+            VStack(alignment: .leading, spacing: 1) {
+                if let original {
+                    Text(original.mine ? String(localized: "You") : circle.displayName(of: original.author)).font(.caption.bold())
+                    Text(original.retracted ? String(localized: "Message deleted")
+                         : FriendsCircle.preview(text: original.text, attachments: original.attachments.map(\.mime)))
+                        .font(.caption).lineLimit(2)
+                } else {
+                    Text("An earlier message").font(.caption).italic()
+                }
+            }
+            .foregroundStyle(.secondary)
+        }
+        .padding(.horizontal, 10)
+        .padding(.vertical, 6)
+        .background(.fill.quaternary, in: .rect(cornerRadius: 12))
+        .fixedSize(horizontal: false, vertical: true)
+        .accessibilityElement(children: .combine)
     }
 }

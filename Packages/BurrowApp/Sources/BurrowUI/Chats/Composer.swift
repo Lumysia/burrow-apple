@@ -7,6 +7,7 @@ struct Draft: Equatable {
     var text = ""
     var files: [URL] = []
     var editing: ChatMessage?
+    var replying: ChatMessage?
 
     static let filesPerMessage = 16
 
@@ -21,6 +22,11 @@ struct Draft: Equatable {
     mutating func edit(_ message: ChatMessage) {
         Staging.remove(files)
         self = Draft(text: message.text, editing: message)
+    }
+
+    mutating func reply(to message: ChatMessage) {
+        editing = nil
+        replying = message
     }
 }
 
@@ -40,6 +46,11 @@ struct Composer: View {
             if let editing = draft.editing {
                 banner("Editing", detail: editing.text) {
                     draft = Draft()
+                }
+            } else if let replying = draft.replying {
+                banner("Replying to \(replying.mine ? String(localized: "yourself") : circle.displayName(of: replying.author))",
+                       detail: FriendsCircle.preview(text: replying.text, attachments: replying.attachments.map(\.mime))) {
+                    draft.replying = nil
                 }
             }
             if !draft.files.isEmpty {
@@ -107,6 +118,7 @@ struct Composer: View {
             if case .success(let urls) = result { draft.add(urls.compactMap { try? Staging.copy($0) }) }
         }
         .onChange(of: draft.editing) { _, editing in if editing != nil { focused = true } }
+        .onChange(of: draft.replying) { _, replying in if replying != nil { focused = true } }
     }
 
     private func banner(_ title: LocalizedStringKey, detail: String, cancel: @escaping () -> Void) -> some View {
@@ -134,8 +146,8 @@ struct Composer: View {
             if let editing = sent.editing {
                 if await !circle.edit(editing, to: sent.text, in: conversation) { draft = sent }
             } else if sent.files.isEmpty {
-                if await circle.send(sent.text, to: conversation) == nil { draft = sent }
-            } else if await circle.send(files: sent.files, caption: sent.text, to: conversation) != nil {
+                if await circle.send(sent.text, to: conversation, replyTo: sent.replying?.id) == nil { draft = sent }
+            } else if await circle.send(files: sent.files, caption: sent.text, to: conversation, replyTo: sent.replying?.id) != nil {
                 Staging.remove(sent.files)
             } else {
                 draft = sent

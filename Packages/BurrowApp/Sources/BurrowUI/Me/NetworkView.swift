@@ -10,6 +10,7 @@ struct NetworkView: View {
         Form {
             RelayListSection(relays: circle.relays, kind: .relay)
             RelayListSection(relays: circle.relays, kind: .board)
+            MailboxesSection()
             Section {
                 Button {
                     checking = true

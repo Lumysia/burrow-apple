@@ -3,7 +3,7 @@ import BurrowKit
 import BurrowModel
 
 public struct CircleAlert: Equatable, Sendable {
-    public enum Kind: String, Sendable { case message, request, accepted }
+    public enum Kind: String, Sendable { case message, request, accepted, moment, comment }
 
     public var kind: Kind
     public var conversation: String?
@@ -76,9 +76,24 @@ public final class FriendsCircle: Friends {
         case .accepted(let person, let name):
             return CircleAlert(kind: .accepted, conversation: person, title: name.isEmpty ? displayName(of: person) : name,
                          body: String(localized: "You are friends now."))
+        case .moment(let info):
+            return alert(for: info)
         default:
             return nil
         }
+    }
+
+    private func alert(for info: MomentInfo) -> CircleAlert? {
+        let id = info.moment.map { String(format: "%02x", $0) }.joined()
+        guard let known = moments.first(where: { $0.id == id }) else {
+            guard !info.mine else { return nil }
+            return CircleAlert(kind: .moment, conversation: nil, title: displayName(of: info.owner),
+                               body: info.text.isEmpty ? String(localized: "Shared a moment.") : info.text)
+        }
+        guard info.mine, info.comments.count > known.comments.count,
+              let newest = info.comments.max(by: { $0.sent < $1.sent }), newest.by != me?.id else { return nil }
+        return CircleAlert(kind: .comment, conversation: nil, title: String(localized: "\(displayName(of: newest.by)) commented"),
+                           body: newest.text)
     }
 
     public func displayName(of id: String) -> String {

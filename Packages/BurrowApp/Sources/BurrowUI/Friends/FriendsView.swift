@@ -132,7 +132,7 @@ struct PresenceText: View {
 
     var body: some View {
         switch person.status {
-        case .online, .playing: Text("Online")
+        case .online, .active: Text("Online")
         case .offline:
             if let seen = person.lastSeen {
                 Text("Seen \(seen, format: .relative(presentation: .named))")

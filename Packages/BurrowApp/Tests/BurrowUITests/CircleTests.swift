@@ -54,6 +54,18 @@ struct CircleTests {
         #expect(FriendsCircle.preview(text: "", attachments: ["image/png", "image/png"]) == "2 files")
     }
 
+    @Test func aFriendsNewMomentAlertsButOneOfMineDoesNot() {
+        func moment(owner: String, mine: Bool) -> MomentInfo {
+            MomentInfo(moment: Data([7]), owner: owner, mine: mine, sent: 1_765_000_000_000, text: "", attachments: [], group: nil,
+                       comments: [], likes: [])
+        }
+        let alert = circle().alert(for: .moment(moment: moment(owner: "bo", mine: false)))
+        #expect(alert?.kind == .moment)
+        #expect(alert?.title == "Bo")
+        #expect(alert?.body == "Shared a moment.")
+        #expect(circle().alert(for: .moment(moment: moment(owner: "me", mine: true))) == nil)
+    }
+
     @Test func aRequestAlertsWithoutOpeningAChat() {
         let alert = circle().alert(for: .request(person: "cy", name: "Cy"))
         #expect(alert?.kind == .request)

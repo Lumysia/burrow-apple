@@ -25,6 +25,18 @@ struct ViewStateTests {
         #expect(Draft(text: " \n ").isEmpty)
     }
 
+    @Test func replyingKeepsTheDraftAndStopsEditing() {
+        let mine = ChatMessage(id: "a", seq: 1, author: "me", mine: true, sent: Date(), text: "mine")
+        let theirs = ChatMessage(id: "b", seq: 2, author: "ana", mine: false, sent: Date(), text: "theirs")
+        var draft = Draft()
+        draft.edit(mine)
+        draft.text = "an answer"
+        draft.reply(to: theirs)
+        #expect(draft.editing == nil)
+        #expect(draft.replying == theirs)
+        #expect(draft.text == "an answer")
+    }
+
     @Test func linksOpenTheRightSheet() {
         let router = Router()
         router.open(URL(string: "burrow://friend/abc/def/ghi")!)
