@@ -6,6 +6,7 @@ Choices and their reasons, grouped by system. A new choice replaces the line it 
 
 - Minimum iOS, iPadOS and macOS 26: the first releases with Liquid Glass and the system controls the app is designed around, and what its first users run.
 - Built with Xcode 27.2 (Swift 6.4, SDKs 27.2), the current release; Swift 6 language mode with complete concurrency checking in the app and its package.
+- Apple silicon only on the Mac and in the simulator (`ARCHS = arm64`): Burrow builds its core for arm64 there.
 - One multiplatform app target (iPhone, iPad, Mac), not Mac Catalyst or "Designed for iPad": native AppKit-backed SwiftUI on the Mac.
 - The project file is Xcode 27.2's JSON format (`project.xcproj`) with synchronized folders (`App/`, `UITests/`): readable, reviewable, and adding a file never touches it, so no project generator is needed. It opens only in Xcode 27 or later.
 - Build settings live in `Config/*.xcconfig`; signing in Xcode comes from an untracked `Config/Local.xcconfig`. The Mac app is signed to run locally unless that file says otherwise.

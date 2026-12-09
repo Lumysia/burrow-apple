@@ -29,8 +29,9 @@ struct ProfileEditor: View {
                     .onSubmit(saveName)
             }
             Section("Picture") {
+                let title: LocalizedStringKey = hasPicture ? "Change Picture" : "Choose a Picture"
                 PhotosPicker(selection: $photo, matching: .images) {
-                    Label(hasPicture ? "Change Picture" : "Choose a Picture", systemImage: "photo")
+                    Label(title, systemImage: "photo")
                 }
                 if hasPicture {
                     Button("Use an Animal Instead", systemImage: "pawprint", role: .destructive) {
