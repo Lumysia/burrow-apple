@@ -13,6 +13,14 @@ struct ChatView: View {
 
     private var messages: [ChatMessage] { circle.messages(with: conversation) }
     private var group: ChatGroup? { circle.group(conversation) }
+    private var writeNote: LocalizedStringKey {
+        if let group { return group.role == nil ? "You are no longer in this group." : "You can read this group but not write in it." }
+        if conversation.hasPrefix(FriendsCircle.groupPrefix) {
+            return "This group hasn't reached this device yet. It arrives when your keeper device is online together with this one."
+        }
+        return "You can't write here: you are not friends."
+    }
+
     private var canWrite: Bool { group?.canWrite ?? circle.list.friends.contains { $0.id == conversation } }
 
     var body: some View {
@@ -51,7 +59,7 @@ struct ChatView: View {
             if canWrite {
                 Composer(conversation: conversation, draft: $draft)
             } else {
-                Text(group == nil ? "You can't write here: you are not friends." : "You can read this group but not write in it.")
+                Text(writeNote)
                     .font(.footnote).foregroundStyle(.secondary)
                     .padding()
             }

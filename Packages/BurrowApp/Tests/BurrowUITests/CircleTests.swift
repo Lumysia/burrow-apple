@@ -75,9 +75,9 @@ struct CircleTests {
             ChatConversation(person: "group-new", unread: 0, last: nil, muted: false),
             ChatConversation(person: "group-left", unread: 0, last: hello, muted: false)
         ], groups: [ChatGroup(id: "new", conversation: "group-new", name: "New one", role: .member, members: 2)])
-        #expect(circle.visibleChats.map(\.person) == ["ana", "group-new", "group-left"])
+        #expect(circle.visibleChats.map(\.person) == ["ana", "group-gone", "group-new", "group-left"], "a group conversation stays until its group arrives")
         #expect(circle.title(of: "group-new") == "New one")
-        #expect(circle.title(of: "group-left") == "A group you are not in")
+        #expect(circle.title(of: "group-left") == "A group not on this device yet")
         #expect(circle.title(of: "ana") == "Ana")
         #expect(circle.displayName(of: "zz").hasPrefix("Not a friend"))
     }

@@ -87,16 +87,16 @@ public final class FriendsCircle: Friends {
     }
 
     public var visibleChats: [ChatConversation] {
-        chatList.filter { $0.last != nil || group($0.person)?.role != nil }
+        chatList.filter { $0.last != nil || $0.person.hasPrefix(Self.groupPrefix) }
     }
 
     public func title(of conversation: String) -> String {
         if let group = group(conversation) { return group.name }
-        if conversation.hasPrefix(Self.groupPrefix) { return String(localized: "A group you are not in") }
+        if conversation.hasPrefix(Self.groupPrefix) { return String(localized: "A group not on this device yet") }
         return displayName(of: conversation)
     }
 
-    static let groupPrefix = "group-"
+    public static let groupPrefix = "group-"
 
     public func refreshNow() async {
         let work = Task { await reload() }
