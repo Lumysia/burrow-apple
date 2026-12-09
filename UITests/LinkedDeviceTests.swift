@@ -24,9 +24,10 @@ final class LinkedDeviceTests: XCTestCase {
         name.typeText(XCUIKeyboardKey.delete.rawValue)
         name.typeText("Test Phone")
         app.buttons["Show Linking Code"].tap()
-        let code = app.staticTexts["linking-code"]
+        let code = app.images["Linking code as a QR code"]
         XCTAssertTrue(code.waitForExistence(timeout: 60), "this device shows a code for the keeper")
-        try code.label.write(to: exchange.appendingPathComponent("code"), atomically: true, encoding: .utf8)
+        let link = try XCTUnwrap(code.value as? String)
+        try link.write(to: exchange.appendingPathComponent("code"), atomically: true, encoding: .utf8)
 
         let match = app.buttons["The Words Match"]
         XCTAssertTrue(match.waitForExistence(timeout: 120), "the keeper met the code and both sides show the words")

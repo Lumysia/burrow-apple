@@ -59,11 +59,11 @@ private struct OfferSection: View {
                     if let qr = PlatformImage.qr(linking.link) {
                         qr.resizable().scaledToFit().frame(maxWidth: 220)
                             .accessibilityLabel("Linking code as a QR code")
+                            .accessibilityValue(linking.link)
                     }
                     Text(linking.code)
                         .font(.title2.monospaced().bold())
                         .textSelection(.enabled)
-                        .accessibilityIdentifier("linking-code")
                     HStack {
                         Button("Copy Code", systemImage: "doc.on.doc") { Pasteboard.copy(linking.code) }
                         ShareLink(item: linking.link) { Label("Share Link", systemImage: "square.and.arrow.up") }

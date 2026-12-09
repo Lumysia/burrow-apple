@@ -87,7 +87,11 @@ public final class FriendsCircle: Friends {
     }
 
     public var visibleChats: [ChatConversation] {
-        chatList.filter { $0.last != nil || $0.person.hasPrefix(Self.groupPrefix) }
+        chatList.filter { chat in
+            guard chat.person.hasPrefix(Self.groupPrefix) else { return chat.last != nil }
+            guard let group = group(chat.person) else { return chat.last != nil }
+            return group.role != nil
+        }
     }
 
     public func title(of conversation: String) -> String {
