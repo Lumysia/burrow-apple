@@ -66,6 +66,33 @@ struct CircleTests {
         #expect(circle().alert(for: .moment(moment: moment(owner: "me", mine: true))) == nil)
     }
 
+    @Test func emptyConversationsOfUnknownGroupsStayHiddenAndNobodyIsAnonymous() {
+        let circle = circle()
+        let hello = ChatMessage(id: "1", seq: 1, author: "ana", mine: false, sent: Date(), text: "hi")
+        circle.showSample(chats: [:], conversations: [
+            ChatConversation(person: "ana", unread: 0, last: hello, muted: false),
+            ChatConversation(person: "group-gone", unread: 0, last: nil, muted: false),
+            ChatConversation(person: "group-new", unread: 0, last: nil, muted: false),
+            ChatConversation(person: "group-left", unread: 0, last: hello, muted: false)
+        ], groups: [ChatGroup(id: "new", conversation: "group-new", name: "New one", role: .member, members: 2)])
+        #expect(circle.visibleChats.map(\.person) == ["ana", "group-new", "group-left"])
+        #expect(circle.title(of: "group-new") == "New one")
+        #expect(circle.title(of: "group-left") == "A group you are not in")
+        #expect(circle.title(of: "ana") == "Ana")
+        #expect(circle.displayName(of: "zz").hasPrefix("Not a friend"))
+    }
+
+    @Test func aNewlyLinkedDeviceCountsWhatItsOtherDevicesSend() {
+        let circle = circle()
+        circle.handle(.history(person: "ana", added: 3))
+        #expect(circle.joining == nil, "only counted right after linking")
+        circle.joining = FriendsCircle.Joining()
+        circle.handle(.history(person: "ana", added: 3))
+        circle.handle(.history(person: "group-1", added: 2))
+        #expect(circle.joining?.received == 5)
+        #expect(circle.joining?.conversations == ["ana", "group-1"])
+    }
+
     @Test func aRequestAlertsWithoutOpeningAChat() {
         let alert = circle().alert(for: .request(person: "cy", name: "Cy"))
         #expect(alert?.kind == .request)

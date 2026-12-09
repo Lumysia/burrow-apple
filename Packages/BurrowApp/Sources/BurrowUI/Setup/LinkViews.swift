@@ -30,7 +30,7 @@ struct LinkThisDeviceView: View {
                     Button {
                         started = true
                         Task {
-                            await circle.linkThisDevice(name: name)
+                            await circle.linkAndJoin(name: name)
                             started = false
                         }
                     } label: {

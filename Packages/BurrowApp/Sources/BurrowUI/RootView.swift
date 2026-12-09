@@ -20,7 +20,8 @@ public struct RootView: View {
 
     @ViewBuilder private var content: some View {
         switch circle.phase {
-        case .ready: MainView()
+        case .ready:
+            if let joining = circle.joining { SyncView(joining: joining) } else { MainView() }
         case .needsSetup: WelcomeView()
         case .removed: RemovedView()
         case .failed(let reason): FailedView(reason: reason)

@@ -10,12 +10,12 @@ struct ChatsView: View {
         @Bindable var router = router
         NavigationSplitView {
             List(selection: $router.conversation) {
-                ForEach(circle.chatList) { chat in
+                ForEach(circle.visibleChats) { chat in
                     ConversationRow(chat: chat)
                         .tag(chat.person)
                         .contextMenu { menu(for: chat) }
                         .swipeActions(edge: .trailing) {
-                            Button("Clear", systemImage: "trash", role: .destructive) { clearing = chat.person }
+                            Button("Delete", systemImage: "trash", role: .destructive) { clearing = chat.person }
                         }
                         .swipeActions(edge: .leading) {
                             if let friend = circle.person(chat.person) {
@@ -28,7 +28,7 @@ struct ChatsView: View {
                 }
             }
             .overlay {
-                if circle.chatList.isEmpty {
+                if circle.visibleChats.isEmpty {
                     ContentUnavailableView("No Chats Yet", systemImage: "bubble.left.and.bubble.right",
                                            description: Text("Start one from a friend, or make a group."))
                 }
@@ -42,9 +42,10 @@ struct ChatsView: View {
                     }
                 }
             }
-            .refreshable { await circle.reload() }
-            .confirmationDialog("Clear this conversation on all your devices?", isPresented: clearingShown, titleVisibility: .visible) {
-                Button("Clear Conversation", role: .destructive) {
+            .refreshable { await circle.refreshNow() }
+            .overlay(alignment: .bottom) { ReachingBanner() }
+            .confirmationDialog("Delete this conversation on all your devices?", isPresented: clearingShown, titleVisibility: .visible) {
+                Button("Delete Conversation", role: .destructive) {
                     if let clearing { Task { await circle.clearConversation(clearing) } }
                 }
             }
@@ -65,7 +66,10 @@ struct ChatsView: View {
                 Task { await circle.setMuted(!friend.muted, for: friend) }
             }
         }
-        Button("Clear Conversation", systemImage: "trash", role: .destructive) { clearing = chat.person }
+        if let friend = circle.person(chat.person), !circle.list.friends.contains(where: { $0.id == friend.id }) {
+            Button("Block", systemImage: "hand.raised", role: .destructive) { Task { await circle.perform(.block, on: friend) } }
+        }
+        Button("Delete Conversation", systemImage: "trash", role: .destructive) { clearing = chat.person }
     }
 
     private var clearingShown: Binding<Bool> {
@@ -137,8 +141,17 @@ struct ConversationRow: View {
     }
 }
 
-extension FriendsCircle {
-    func title(of conversation: String) -> String {
-        group(conversation)?.name ?? displayName(of: conversation)
+struct ReachingBanner: View {
+    @EnvironmentObject private var circle: FriendsCircle
+
+    var body: some View {
+        if circle.reaching {
+            Label("Still reaching your devices and friends…", systemImage: "antenna.radiowaves.left.and.right")
+                .font(.footnote)
+                .padding(.horizontal, 14).padding(.vertical, 8)
+                .glassEffect(.regular, in: .capsule)
+                .padding(.bottom, 12)
+                .transition(.move(edge: .bottom).combined(with: .opacity))
+        }
     }
 }

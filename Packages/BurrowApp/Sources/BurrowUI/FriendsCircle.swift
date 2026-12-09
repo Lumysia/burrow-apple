@@ -18,9 +18,18 @@ public protocol Alerting: AnyObject {
 
 @MainActor
 public final class FriendsCircle: Friends {
+    public struct Joining: Equatable, Sendable {
+        public var received = 0
+        public var conversations: Set<String> = []
+    }
+
     public weak var alerting: Alerting?
     public var active = true
     public private(set) var visible: [String: Int] = [:]
+    @Published public private(set) var reaching = false
+    @Published public var joining: Joining?
+
+    static let refreshPatience: Duration = .seconds(8)
 
     public convenience init() {
         self.init(look: .burrow, relays: Relays(file: AppFolders.data().appendingPathComponent("relays.json")))
@@ -65,7 +74,48 @@ public final class FriendsCircle: Friends {
 
     public override func handle(_ event: BurrowEvent) {
         if let alert = alert(for: event) { alerting?.post(alert) }
+        if case .history(let person, let added) = event, joining != nil {
+            joining?.received += Int(added)
+            joining?.conversations.insert(person)
+        }
         super.handle(event)
+    }
+
+    public func linkAndJoin(name: String) async {
+        await linkThisDevice(name: name)
+        if ready { joining = Joining() }
+    }
+
+    public var visibleChats: [ChatConversation] {
+        chatList.filter { $0.last != nil || group($0.person)?.role != nil }
+    }
+
+    public func title(of conversation: String) -> String {
+        if let group = group(conversation) { return group.name }
+        if conversation.hasPrefix(Self.groupPrefix) { return String(localized: "A group you are not in") }
+        return displayName(of: conversation)
+    }
+
+    static let groupPrefix = "group-"
+
+    public func refreshNow() async {
+        let work = Task { await reload() }
+        reaching = true
+        let finished = await withTaskGroup(of: Bool.self) { race in
+            race.addTask { await work.value; return true }
+            race.addTask { try? await Task.sleep(for: Self.refreshPatience); return false }
+            let first = await race.next() ?? false
+            race.cancelAll()
+            return first
+        }
+        if finished {
+            reaching = false
+        } else {
+            Task {
+                await work.value
+                reaching = false
+            }
+        }
     }
 
     func alert(for event: BurrowEvent) -> CircleAlert? {
@@ -105,7 +155,9 @@ public final class FriendsCircle: Friends {
     }
 
     public func displayName(of id: String) -> String {
-        person(id)?.displayName ?? String(localized: "Someone")
+        if let person = person(id) { return person.displayName }
+        let code = (try? personFriendCode(id: id)).map { String($0.prefix(9)) } ?? String(id.prefix(8))
+        return String(localized: "Not a friend · \(code)")
     }
 
     public nonisolated static func preview(text: String, attachments mimes: [String]) -> String {
