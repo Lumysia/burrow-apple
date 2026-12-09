@@ -17,11 +17,10 @@ Goal: the native Burrow app for iPhone, iPad and Mac with every capability in `d
 
 ## In flight
 
-- UI flow test (first launch, create identity) with screenshots on the simulator: first run failed because the welcome choices read as title plus detail; fixed, rerunning.
-- Burrow v0.40.0 binaries building on the Mac, then BurrowModel tests of the branch against them.
+- Milestone 1 merged and installed. Branch `feat/moments-replies` (Burrow v0.41.0): moments, replies, invite links, ntfy wake-ups, storage, mailboxes, recovery key; plus fixes from the first real use: empty or unknown conversations, bounded pull to refresh, a sync screen after linking, devices named "Burrow on <device>". Mac and simulator builds green, 16 package tests, UI flows on iPhone and iPad simulators with screenshots.
+- End-to-end check `scripts/e2e.sh`: the app in a simulator links to a `burrow` program keeper (another Burrow app of the same person) with a typed device name, gets a friend's message and answers.
+- Burrow branch `feat/history-sync-progress`: `BurrowEvent.syncing` with how much history is coming, BurrowModel `historySync`, and the name chosen while linking kept until the rename succeeds. Release after the Saved messages release.
 
 ## Next
 
-- Screenshots looked at, then install milestone 1.
-- Release Burrow v0.41.0, pin it, build `feat/moments-replies` against it, sync new strings into the catalog with translations, test, install.
-- Two-person check with the `burrow` command-line program as a friend: request, accept, message both ways, reply, attachment.
+- Merge and install milestone 2. Saved messages pinned at the top of the chat list once Burrow releases it. Real progress bar on the sync screen once the syncing event is released.
