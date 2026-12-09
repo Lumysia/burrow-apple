@@ -21,4 +21,4 @@ if [ "${used_gb:-0}" -gt "$cap_gb" ]; then
     rm -rf "$build"/dd-* "$build/cargo"
 fi
 pin=$(tr -d '[:space:]' < "$root/BURROW_VERSION")
-vendor="$root/Vendor/burrow-$pin"
+vendor="$root/Vendor/burrow"

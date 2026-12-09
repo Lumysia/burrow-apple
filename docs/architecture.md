@@ -3,7 +3,7 @@
 ```
 App (target Burrow)                  entry point, scenes, notifications, assets, privacy manifest
   └─ BurrowUI (Packages/BurrowApp)   views and view state
-       └─ BurrowModel, BurrowKit     Burrow's Swift package at the pinned tag (Vendor/burrow-<tag>/apple)
+       └─ BurrowModel, BurrowKit     Burrow's Swift package at the pinned tag (Vendor/burrow/apple)
             └─ BurrowFFI             Burrow's Rust core as an xcframework
 ```
 

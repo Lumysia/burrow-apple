@@ -15,7 +15,7 @@ Choices and their reasons, grouped by system. A new choice replaces the line it 
 
 ## Burrow
 
-- Pinned to one tagged release in `BURROW_VERSION` (v0.41.0); `scripts/burrow.sh` fetches the tag and builds its xcframework once per tag into the build folder, and the package manifest reads the same file to find `Vendor/burrow-<tag>`.
+- Pinned to one tagged release in `BURROW_VERSION` (v0.41.0); `scripts/burrow.sh` fetches the tag and builds its xcframework once per tag into the build folder, and links it as `Vendor/burrow`, the one path the package manifest names (SwiftPM caches manifests, so the manifest must not read the pin itself).
 - The macOS, iOS device and iOS simulator slices are built: the simulator slice is what the UI flow tests and screenshots run on.
 - `FriendsCircle` subclasses BurrowModel's `Friends` only for this app's own state: notifications, which chats are on screen, and visibility. Everything social is read from `Friends`.
 - Visibility ("show me as online") is a Burrow setting (`circle.hidden`), so it follows the person to all their devices; friends see a person at their most active device, so a per-device switch would not hide them.
