@@ -86,8 +86,14 @@ public final class FriendsCircle: Friends {
         if ready { joining = Joining() }
     }
 
+    /// Saved messages first, always there once this device has a person, then every other chat worth showing.
     public var visibleChats: [ChatConversation] {
-        chatList.filter { chat in
+        var saved: [ChatConversation] = []
+        if let mine = savedMessages {
+            saved = [chatList.first { $0.person == mine } ?? ChatConversation(person: mine, unread: 0, last: nil, muted: false)]
+        }
+        return saved + chatList.filter { chat in
+            guard !isSavedMessages(chat.person) else { return false }
             guard chat.person.hasPrefix(Self.groupPrefix) else { return chat.last != nil }
             guard let group = group(chat.person) else { return chat.last != nil }
             return group.role != nil
@@ -95,6 +101,7 @@ public final class FriendsCircle: Friends {
     }
 
     public func title(of conversation: String) -> String {
+        if isSavedMessages(conversation) { return String(localized: "Saved Messages") }
         if let group = group(conversation) { return group.name }
         if conversation.hasPrefix(Self.groupPrefix) { return String(localized: "A group not on this device yet") }
         return displayName(of: conversation)

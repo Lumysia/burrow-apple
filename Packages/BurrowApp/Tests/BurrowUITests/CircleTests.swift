@@ -77,12 +77,25 @@ struct CircleTests {
             ChatConversation(person: "group-quit", unread: 0, last: hello, muted: false)
         ], groups: [ChatGroup(id: "new", conversation: "group-new", name: "New one", role: .member, members: 2),
                     ChatGroup(id: "quit", conversation: "group-quit", name: "Old club", role: nil, members: 2)])
-        #expect(circle.visibleChats.map(\.person) == ["ana", "group-new", "group-left"],
+        #expect(circle.visibleChats.map(\.person) == ["me", "ana", "group-new", "group-left"],
                 "an empty conversation of a group this device doesn't know is hidden, one with messages waits for its group")
         #expect(circle.title(of: "group-new") == "New one")
         #expect(circle.title(of: "group-left") == "A group not on this device yet")
         #expect(circle.title(of: "ana") == "Ana")
         #expect(circle.displayName(of: "zz").hasPrefix("Not a friend"))
+    }
+
+    @Test func savedMessagesComeFirstEvenBeforeAnythingIsSaved() {
+        let circle = circle()
+        let hello = ChatMessage(id: "1", seq: 1, author: "ana", mine: false, sent: Date(), text: "hi")
+        let note = ChatMessage(id: "2", seq: 1, author: "me", mine: true, sent: Date(), text: "milk")
+        circle.showSample(chats: [:], conversations: [ChatConversation(person: "ana", unread: 0, last: hello, muted: false)], groups: [])
+        #expect(circle.visibleChats.map(\.person) == ["me", "ana"])
+        #expect(circle.title(of: "me") == "Saved Messages")
+        circle.showSample(chats: [:], conversations: [ChatConversation(person: "ana", unread: 0, last: hello, muted: false),
+                                                      ChatConversation(person: "me", unread: 0, last: note, muted: false)], groups: [])
+        #expect(circle.visibleChats.map(\.person) == ["me", "ana"], "listed once, and first")
+        #expect(circle.visibleChats.first?.last?.text == "milk")
     }
 
     @Test func aNewlyLinkedDeviceCountsWhatItsOtherDevicesSend() {

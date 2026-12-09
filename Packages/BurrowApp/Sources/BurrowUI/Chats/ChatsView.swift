@@ -95,7 +95,14 @@ struct ConversationRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            if let group = circle.group(chat.person) {
+            if circle.isSavedMessages(chat.person) {
+                Image(systemName: "bookmark.fill")
+                    .font(.system(size: 20, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .frame(width: 44, height: 44)
+                    .background(Color.accentColor.gradient, in: .circle)
+                    .accessibilityHidden(true)
+            } else if let group = circle.group(chat.person) {
                 GroupAvatar(group: group, size: 44)
             } else {
                 AvatarView(person: circle.person(chat.person), size: 44)
@@ -132,10 +139,12 @@ struct ConversationRow: View {
     }
 
     private var lastLine: String {
-        guard let last = chat.last else { return "" }
+        guard let last = chat.last else {
+            return circle.isSavedMessages(chat.person) ? String(localized: "Notes, links and files for yourself, on all your devices") : ""
+        }
         if last.retracted { return String(localized: "Message deleted") }
         let text = FriendsCircle.preview(text: last.text, attachments: last.attachments.map(\.mime))
-        if last.mine { return String(localized: "You: \(text)") }
+        if last.mine && !circle.isSavedMessages(chat.person) { return String(localized: "You: \(text)") }
         if circle.group(chat.person) != nil { return "\(circle.displayName(of: last.author)): \(text)" }
         return text
     }

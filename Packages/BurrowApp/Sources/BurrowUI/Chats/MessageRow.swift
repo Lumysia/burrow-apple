@@ -66,7 +66,7 @@ struct MessageRow: View {
         HStack(spacing: 4) {
             if message.edited != nil { Text("Edited") }
             Text(message.sent, format: .dateTime.hour().minute())
-            if message.mine && !message.retracted {
+            if message.mine && !message.retracted && !circle.isSavedMessages(conversation) {
                 if !readers.isEmpty {
                     Image(systemName: "eye").accessibilityLabel(readLabel)
                     if circle.group(conversation) != nil { Text("\(readers.count)") }

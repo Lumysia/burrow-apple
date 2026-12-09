@@ -24,12 +24,21 @@ struct SyncView: View {
                     .multilineTextAlignment(.center)
                     .foregroundStyle(.secondary)
             } else {
-                ProgressView()
-                    .controlSize(.large)
-                Text("\(joining.received) messages in \(joining.conversations.count) chats so far")
+                if let sync = circle.historySync {
+                    ProgressView(value: sync.fraction)
+                        .frame(maxWidth: 320)
+                    Text("\(sync.received) of \(sync.expected) messages")
+                        .monospacedDigit()
+                        .foregroundStyle(.secondary)
+                        .contentTransition(.numericText())
+                } else {
+                    ProgressView()
+                        .controlSize(.large)
+                    Text("\(joining.received) messages in \(joining.conversations.count) chats so far")
                     .monospacedDigit()
                     .foregroundStyle(.secondary)
                     .contentTransition(.numericText())
+                }
             }
             Spacer()
             Group {
@@ -44,6 +53,9 @@ struct SyncView: View {
         .frame(maxWidth: 480)
         .padding(32)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .onChange(of: circle.historySync == nil) { _, finished in
+            if finished && joining.received > 0 { circle.joining = nil }
+        }
         .task(id: joining.received) {
             let heard = joining.received > 0
             try? await Task.sleep(for: heard ? Self.settled : Self.firstAnswer)

@@ -21,7 +21,9 @@ struct ChatView: View {
         return "You can't write here: you are not friends."
     }
 
-    private var canWrite: Bool { group?.canWrite ?? circle.list.friends.contains { $0.id == conversation } }
+    private var canWrite: Bool {
+        circle.isSavedMessages(conversation) || (group?.canWrite ?? circle.list.friends.contains { $0.id == conversation })
+    }
 
     var body: some View {
         ScrollViewReader { scroller in
