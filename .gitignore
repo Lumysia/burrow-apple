@@ -1,7 +1,10 @@
 .DS_Store
 .build/
+.swiftpm/
+build/
+.local/
 DerivedData/
 *.xcuserstate
 xcuserdata/
-Local.xcconfig
+Config/Local.xcconfig
 Vendor/

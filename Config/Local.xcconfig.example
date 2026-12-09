@@ -1,0 +1,5 @@
+// Copy to Config/Local.xcconfig (not tracked) and fill in your own signing.
+// DEVELOPMENT_TEAM = ABCDE12345
+// BURROW_BUNDLE_ID = com.example.burrow
+// CODE_SIGN_STYLE = Manual
+// PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*] = Burrow Development
