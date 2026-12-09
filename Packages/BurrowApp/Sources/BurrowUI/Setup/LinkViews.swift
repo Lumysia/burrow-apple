@@ -63,6 +63,7 @@ private struct OfferSection: View {
                     Text(linking.code)
                         .font(.title2.monospaced().bold())
                         .textSelection(.enabled)
+                        .accessibilityIdentifier("linking-code")
                     HStack {
                         Button("Copy Code", systemImage: "doc.on.doc") { Pasteboard.copy(linking.code) }
                         ShareLink(item: linking.link) { Label("Share Link", systemImage: "square.and.arrow.up") }

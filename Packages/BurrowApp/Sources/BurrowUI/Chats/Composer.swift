@@ -81,6 +81,7 @@ struct Composer: View {
                 }
                 TextField("Message", text: $draft.text, axis: .vertical)
                     .lineLimit(1...8)
+                    .accessibilityIdentifier("composer")
                     .textFieldStyle(.plain)
                     .focused($focused)
                     .onSubmit(send)
