@@ -22,7 +22,8 @@
         { "path": "Shared.xcconfig" },
         { "path": "Debug.xcconfig" },
         { "path": "Release.xcconfig" },
-        { "path": "Local.xcconfig.example" }
+        { "path": "Local.xcconfig.example" },
+        { "path": "Info.plist" }
       ]
     },
     {
@@ -54,6 +55,7 @@
         "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
         "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "AccentColor",
         "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "Config/Info.plist",
         "INFOPLIST_KEY_CFBundleDisplayName": "Burrow",
         "INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.social-networking",
         "INFOPLIST_KEY_NSLocalNetworkUsageDescription": "Burrow finds your own devices and friends on the same network to connect to them directly.",
