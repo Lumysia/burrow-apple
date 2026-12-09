@@ -17,10 +17,11 @@ Goal: the native Burrow app for iPhone, iPad and Mac with every capability in `d
 
 ## In flight
 
-- Milestone 1 merged and installed. Branch `feat/moments-replies` (Burrow v0.41.0): moments, replies, invite links, ntfy wake-ups, storage, mailboxes, recovery key; plus fixes from the first real use: empty or unknown conversations, bounded pull to refresh, a sync screen after linking, devices named "Burrow on <device>". Mac and simulator builds green, 16 package tests, UI flows on iPhone and iPad simulators with screenshots.
+- Milestone 1 merged and installed. Branch `feat/moments-replies`, pinned to Burrow v0.45.0. It adds moments, replies, invite links, ntfy wake-ups, storage, mailboxes and recovery key restore. Saved Messages are pinned first in the chat list. After linking, a full-screen sync view shows a real progress bar; it is bounded and can be skipped. Fixes from first real use: empty or unknown conversations are hidden, left groups are hidden, there are no anonymous rows, and the name typed while linking sticks. Being built and tested now.
 - End-to-end check `scripts/e2e.sh`: the app in a simulator links to a `burrow` program keeper (another Burrow app of the same person) with a typed device name, gets a friend's message and answers.
-- Burrow branch `feat/history-sync-progress`: `BurrowEvent.syncing` with how much history is coming, BurrowModel `historySync`, and the name chosen while linking kept until the rename succeeds. Release after the Saved messages release.
+- Burrow v0.45.0 (#182) released: `BurrowEvent.syncing`, BurrowModel `historySync`, the link-time name kept until the rename succeeds, and groups the person left are no longer handed to a newly linked device.
 
 ## Next
 
-- Merge and install milestone 2. Saved messages pinned at the top of the chat list once Burrow releases it. Real progress bar on the sync screen once the syncing event is released.
+- Merge and install milestone 2.
+- Pin Burrow v0.45.1 once it is out: another of the person's devices adds a newly linked device to her groups when the keeper is away.
