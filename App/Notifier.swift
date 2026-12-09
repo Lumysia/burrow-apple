@@ -7,8 +7,8 @@ import BurrowUI
 @MainActor
 final class Notifier: NSObject, Alerting, UNUserNotificationCenterDelegate {
     private(set) var opened: String?
-    private weak var circle: FriendsCircle?
-    private let center = UNUserNotificationCenter.current()
+    @ObservationIgnored private weak var circle: FriendsCircle?
+    @ObservationIgnored private let center = UNUserNotificationCenter.current()
 
     private static let messageCategory = "message"
     private static let replyAction = "reply"

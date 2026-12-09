@@ -26,7 +26,6 @@ struct ProfileEditor: View {
             }
             Section("Name") {
                 TextField("Your name", text: $name)
-                    .textContentType(.name)
                     .onSubmit(saveName)
             }
             Section("Picture") {

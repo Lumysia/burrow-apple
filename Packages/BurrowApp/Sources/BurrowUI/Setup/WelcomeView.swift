@@ -68,7 +68,6 @@ struct CreateView: View {
         Form {
             Section {
                 TextField("Your name", text: $name)
-                    .textContentType(.name)
                     .onSubmit(create)
             } footer: {
                 Text("Friends see this name. You can change it, your picture and your colour later.")

@@ -9,14 +9,19 @@ Goal: the native Burrow app for iPhone, iPad and Mac with every capability in `d
 
 ## Done
 
-- Roadmap inventory (`docs/roadmap.md`).
-- Project: Xcode 27.2 JSON project (`Burrow.xcodeproj/project.xcproj`) with synchronized folders `App/` and `UITests/`, settings in `Config/*.xcconfig`, local package `Packages/BurrowApp`.
-- Burrow pin `BURROW_VERSION` (v0.39.0), `scripts/burrow.sh` builds it once per tag into the build folder and links `Vendor/burrow-<tag>`.
+- Roadmap inventory (`docs/roadmap.md`), decisions, architecture, queue, README, CHANGELOG, CI, dependabot, devcontainer.
+- Project: Xcode 27.2 JSON project (`Burrow.xcodeproj/project.xcproj`) with synchronized folders `App/` and `UITests/`; reads in `xcodebuild -list`.
+- Burrow pin `BURROW_VERSION` (v0.39.0); `scripts/burrow.sh` built it on the Mac (macos, ios, ios-sim slices).
+- Milestone 1 screens written (branch `feat/first-release`): welcome (create, link, recover), recovery phrase, chats with composer, attachments, edit, unsend, delete, delivery and read state, friends with requests, detail, add by code and invite link, groups with members and roles, profile editor, devices with linking, privacy, network with relays and network check, search, notifications with reply, multiple windows, menu commands.
+- Keychain-free device signing (`scripts/sign-ios.sh`, rcodesign) since an SSH session has no keychain.
+
+## In flight
+
+- First Mac build and package tests (milestone 1 code).
+- Burrow branch `feat/model-moments-reply` (BurrowModel: replies, moments, invites, mailboxes, push targets, storage cap, restoreRoot), to be tested against the v0.39.0 binaries, then released as v0.40.0.
+- App code for those (stashed on the working copy until the pin moves): moments tab and composer, reply in chats, invite links, notifications (ntfy), storage, mailboxes, restoring the recovery key.
 
 ## Next
 
-- App code for milestone 1, first build on a Mac, simulator screenshots.
-
-## Upstream (Burrow, BurrowModel)
-
-- v0.40.0 planned: reply (`replyTo`), moments state, invites, mailboxes, push targets, storage cap.
+- Fix the first build's errors, screenshots on the simulator and the Mac, string catalog with Simplified Chinese, install milestone 1.
+- Release Burrow v0.40.0, move the pin, land the stashed screens, install again.
