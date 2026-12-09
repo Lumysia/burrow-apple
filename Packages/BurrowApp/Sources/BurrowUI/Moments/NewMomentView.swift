@@ -5,6 +5,12 @@ import BurrowModel
 struct NewMomentView: View {
     enum Audience: Hashable { case everyone, chosen, group(String) }
 
+    enum Mode {
+        case moment
+        case comment(on: Moment, replyingTo: Moment.Comment?)
+    }
+
+    var mode = Mode.moment
     @EnvironmentObject private var circle: FriendsCircle
     @Environment(\.dismiss) private var dismiss
     @State private var text = ""
@@ -13,16 +19,22 @@ struct NewMomentView: View {
     @State private var audience = Audience.everyone
     @State private var chosen: Set<String> = []
     @State private var posting = false
+    @FocusState private var focused: Bool
 
     private var groups: [ChatGroup] { circle.groups.filter { $0.role != nil } }
 
     var body: some View {
         NavigationStack {
             Form {
+                if case .comment(let moment, let comment) = mode {
+                    Section { CommentContext(moment: moment, comment: comment) }
+                }
                 Section {
-                    TextField("What's happening?", text: $text, axis: .vertical)
+                    TextField(placeholder, text: $text, axis: .vertical)
                         .lineLimit(3...12)
-                    PhotosPicker(selection: $photos, maxSelectionCount: Draft.filesPerMessage - files.count, matching: .any(of: [.images, .videos])) {
+                        .focused($focused)
+                    if case .moment = mode {
+                        PhotosPicker(selection: $photos, maxSelectionCount: Draft.filesPerMessage - files.count, matching: .any(of: [.images, .videos])) {
                         Label("Add Photos", systemImage: "photo.on.rectangle")
                     }
                     if !files.isEmpty {
@@ -48,7 +60,9 @@ struct NewMomentView: View {
                         }
                         .scrollIndicators(.hidden)
                     }
+                    }
                 }
+                if case .moment = mode {
                 Section {
                     Picker("Who sees it", selection: $audience) {
                         Text("All Friends").tag(Audience.everyone)
@@ -67,9 +81,16 @@ struct NewMomentView: View {
                 } footer: {
                     Text("Friends see each other's comments and likes only when they know each other.")
                 }
+                }
             }
             .formStyle(.grouped)
-            .navigationTitle("New Moment")
+            .navigationTitle(title)
+            .onAppear {
+                if case .comment(_, let comment?) = mode, text.isEmpty, comment.by != circle.me?.id {
+                    text = "@\(circle.displayName(of: comment.by)) "
+                }
+                focused = true
+            }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") {
@@ -95,6 +116,18 @@ struct NewMomentView: View {
         .interactiveDismissDisabled(posting)
     }
 
+    private var title: LocalizedStringKey {
+        switch mode {
+        case .moment: "New Moment"
+        case .comment(_, nil): "Comment"
+        case .comment(_, .some): "Reply"
+        }
+    }
+
+    private var placeholder: LocalizedStringKey {
+        if case .moment = mode { "What's happening?" } else { "Add a comment" }
+    }
+
     private var target: MomentAudience? {
         switch audience {
         case .everyone: circle.list.friends.isEmpty ? nil : .friends(circle.list.friends.map(\.id))
@@ -104,10 +137,20 @@ struct NewMomentView: View {
     }
 
     private var canPost: Bool {
-        !posting && target != nil && (!text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || !files.isEmpty)
+        let written = !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        if case .comment = mode { return !posting && written }
+        return !posting && target != nil && (written || !files.isEmpty)
     }
 
     private func post() {
+        if case .comment(let moment, _) = mode {
+            posting = true
+            Task {
+                await circle.comment(on: moment, text.trimmingCharacters(in: .whitespacesAndNewlines))
+                dismiss()
+            }
+            return
+        }
         guard let target else { return }
         posting = true
         Task {
@@ -117,5 +160,25 @@ struct NewMomentView: View {
             }
             posting = false
         }
+    }
+}
+
+private struct CommentContext: View {
+    @EnvironmentObject private var circle: FriendsCircle
+    var moment: Moment
+    var comment: Moment.Comment?
+
+    var body: some View {
+        let author = comment?.by ?? moment.owner
+        let line = comment?.text ?? moment.text
+        HStack(alignment: .top, spacing: 10) {
+            AvatarView(person: author == circle.me?.id ? circle.me : circle.person(author), size: 32)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(author == circle.me?.id ? String(localized: "You") : circle.displayName(of: author)).font(.subheadline.bold())
+                Text(line.isEmpty ? String(localized: "Photo") : line)
+                    .font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
+            }
+        }
+        .accessibilityElement(children: .combine)
     }
 }
