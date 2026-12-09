@@ -1,6 +1,19 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "  " : {
+      "shouldTranslate" : false
+    },
+    "%@ commented" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 评论了"
+          }
+        }
+      }
+    },
     "%@ wants to be friends." : {
       "localizations" : {
         "zh-Hans" : {
@@ -13,6 +26,16 @@
     },
     "%lld" : {
       "shouldTranslate" : false
+    },
+    "%lld days" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 天"
+          }
+        }
+      }
     },
     "%lld files" : {
       "localizations" : {
@@ -44,6 +67,16 @@
         }
       }
     },
+    "%lld people" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 人"
+          }
+        }
+      }
+    },
     "%lld unread" : {
       "localizations" : {
         "zh-Hans" : {
@@ -54,12 +87,42 @@
         }
       }
     },
+    "2 GB (standard)" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 GB（标准）"
+          }
+        }
+      }
+    },
     "A friend code has 16 letters and digits." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "好友码由 16 个字母和数字组成。"
+          }
+        }
+      }
+    },
+    "A link that stops working after it was used or when it runs out. Your plain invite link keeps working." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用完或到期后就会失效的链接。你的普通邀请链接依然有效。"
+          }
+        }
+      }
+    },
+    "A mailbox keeps messages for you while all your devices are away, on a device of someone you trust that is always on. Offer one only on a device that stays on and online." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "当你的所有设备都离线时，信箱会在你信任的人那台常开的设备上替你保管消息。请只在一直开机联网的设备上提供信箱。"
           }
         }
       }
@@ -97,6 +160,16 @@
         }
       }
     },
+    "Add" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加"
+          }
+        }
+      }
+    },
     "Add Anyway" : {
       "localizations" : {
         "zh-Hans" : {
@@ -127,12 +200,42 @@
         }
       }
     },
+    "Add Photos" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加照片"
+          }
+        }
+      }
+    },
+    "Add Target" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加目标"
+          }
+        }
+      }
+    },
     "Add a Device" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "添加设备"
+          }
+        }
+      }
+    },
+    "Add a comment" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写评论"
           }
         }
       }
@@ -187,6 +290,26 @@
         }
       }
     },
+    "All Friends" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "所有好友"
+          }
+        }
+      }
+    },
+    "An earlier message" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一条更早的消息"
+          }
+        }
+      }
+    },
     "Animal" : {
       "localizations" : {
         "zh-Hans" : {
@@ -207,12 +330,32 @@
         }
       }
     },
+    "Anyone with the link" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "任何拿到链接的人"
+          }
+        }
+      }
+    },
     "Anyone with your code or invite link can ask to be your friend. You decide whether to accept." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "拿到你的好友码或邀请链接的人都可以向你发送好友请求，接不接受由你决定。"
+          }
+        }
+      }
+    },
+    "Application token" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "应用令牌"
           }
         }
       }
@@ -238,6 +381,7 @@
       }
     },
     "Badger" : {
+      "extractionState" : "manual",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -248,6 +392,7 @@
       }
     },
     "Bear" : {
+      "extractionState" : "manual",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -258,6 +403,7 @@
       }
     },
     "Bee" : {
+      "extractionState" : "manual",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -380,7 +526,18 @@
         }
       }
     },
+    "Burrow on %@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 上的 Burrow"
+          }
+        }
+      }
+    },
     "Butterfly" : {
+      "extractionState" : "manual",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -411,6 +568,7 @@
       }
     },
     "Cat" : {
+      "extractionState" : "manual",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -461,6 +619,7 @@
       }
     },
     "Chick" : {
+      "extractionState" : "manual",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -496,6 +655,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "选择头像图片"
+          }
+        }
+      }
+    },
+    "Chosen Friends" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "部分好友"
           }
         }
       }
@@ -570,6 +739,16 @@
         }
       }
     },
+    "Comment" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "评论"
+          }
+        }
+      }
+    },
     "Compare the words" : {
       "localizations" : {
         "zh-Hans" : {
@@ -606,6 +785,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "拷贝代码"
+          }
+        }
+      }
+    },
+    "Copy Link" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拷贝链接"
+          }
+        }
+      }
+    },
+    "Copy Topic" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拷贝主题"
           }
         }
       }
@@ -670,12 +869,32 @@
         }
       }
     },
+    "Delete Moment" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "删除动态"
+          }
+        }
+      }
+    },
     "Delete for Me" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "仅为我删除"
+          }
+        }
+      }
+    },
+    "Delete this moment?" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要删除这条动态吗？"
           }
         }
       }
@@ -721,6 +940,7 @@
       }
     },
     "Dog" : {
+      "extractionState" : "manual",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -761,6 +981,7 @@
       }
     },
     "Duck" : {
+      "extractionState" : "manual",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -776,6 +997,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "更早的消息"
+          }
+        }
+      }
+    },
+    "Earlier Moments" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更早的动态"
           }
         }
       }
@@ -901,6 +1132,7 @@
       }
     },
     "Fox" : {
+      "extractionState" : "manual",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -936,6 +1168,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "好友"
+          }
+        }
+      }
+    },
+    "Friends see each other's comments and likes only when they know each other." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "好友之间互相认识时，才能看到彼此的评论和赞。"
           }
         }
       }
@@ -981,6 +1223,7 @@
       }
     },
     "Frog" : {
+      "extractionState" : "manual",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -1020,6 +1263,9 @@
         }
       }
     },
+    "Gotify" : {
+      "shouldTranslate" : false
+    },
     "Green" : {
       "localizations" : {
         "zh-Hans" : {
@@ -1051,6 +1297,7 @@
       }
     },
     "Hedgehog" : {
+      "extractionState" : "manual",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -1080,12 +1327,32 @@
         }
       }
     },
+    "In use" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已使用"
+          }
+        }
+      }
+    },
     "Invite" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "邀请"
+          }
+        }
+      }
+    },
+    "Invite Links" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "邀请链接"
           }
         }
       }
@@ -1130,6 +1397,16 @@
         }
       }
     },
+    "Keep at most" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最多保留"
+          }
+        }
+      }
+    },
     "Keeper" : {
       "localizations" : {
         "zh-Hans" : {
@@ -1141,6 +1418,7 @@
       }
     },
     "Koala" : {
+      "extractionState" : "manual",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -1166,6 +1444,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "退出群组"
+          }
+        }
+      }
+    },
+    "Like" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "赞"
           }
         }
       }
@@ -1210,12 +1498,52 @@
         }
       }
     },
+    "Links" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "链接"
+          }
+        }
+      }
+    },
+    "Mailbox link from a friend" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "好友给你的信箱链接"
+          }
+        }
+      }
+    },
+    "Mailboxes" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "信箱"
+          }
+        }
+      }
+    },
     "Make It the Keeper" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "设为管理设备"
+          }
+        }
+      }
+    },
+    "Make a Link" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生成链接"
           }
         }
       }
@@ -1280,7 +1608,28 @@
         }
       }
     },
+    "Moments" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "动态"
+          }
+        }
+      }
+    },
+    "More" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更多"
+          }
+        }
+      }
+    },
     "Mouse" : {
+      "extractionState" : "manual",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -1380,6 +1729,26 @@
         }
       }
     },
+    "New Moment" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "发动态"
+          }
+        }
+      }
+    },
+    "New link" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新链接"
+          }
+        }
+      }
+    },
     "Nickname" : {
       "localizations" : {
         "zh-Hans" : {
@@ -1406,6 +1775,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "还没有好友"
+          }
+        }
+      }
+    },
+    "No Moments Yet" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "还没有动态"
+          }
+        }
+      }
+    },
+    "No limit" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不限"
+          }
+        }
+      }
+    },
+    "No links yet." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "还没有链接。"
+          }
+        }
+      }
+    },
+    "No longer works" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已失效"
           }
         }
       }
@@ -1450,12 +1859,33 @@
         }
       }
     },
+    "Notifications" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通知"
+          }
+        }
+      }
+    },
     "Octopus" : {
+      "extractionState" : "manual",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "章鱼"
+          }
+        }
+      }
+    },
+    "Offer a Mailbox" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "提供信箱"
           }
         }
       }
@@ -1551,6 +1981,7 @@
       }
     },
     "Otter" : {
+      "extractionState" : "manual",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -1561,6 +1992,7 @@
       }
     },
     "Owl" : {
+      "extractionState" : "manual",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -1571,6 +2003,7 @@
       }
     },
     "Panda" : {
+      "extractionState" : "manual",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -1611,11 +2044,22 @@
       }
     },
     "Penguin" : {
+      "extractionState" : "manual",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "企鹅"
+          }
+        }
+      }
+    },
+    "People" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "人数"
           }
         }
       }
@@ -1650,6 +2094,16 @@
         }
       }
     },
+    "Photos and files from your chats and moments, and what this device keeps for friends who are away. When it fills up, what is kept for friends goes first, then the oldest downloads. Your own files stay." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "包括聊天和动态里的照片与文件，以及这台设备替暂时离线的好友保管的内容。空间满了时，先清理替好友保管的内容，再清理最早的下载。你自己的文件会保留。"
+          }
+        }
+      }
+    },
     "Picture" : {
       "localizations" : {
         "zh-Hans" : {
@@ -1666,6 +2120,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "粉色"
+          }
+        }
+      }
+    },
+    "Post" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "发布"
           }
         }
       }
@@ -1701,6 +2165,7 @@
       }
     },
     "Rabbit" : {
+      "extractionState" : "manual",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -1766,6 +2231,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "用恢复词恢复"
+          }
+        }
+      }
+    },
+    "Recovery Key" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "恢复密钥"
           }
         }
       }
@@ -1910,6 +2385,16 @@
         }
       }
     },
+    "Replying to %@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "回复 %@"
+          }
+        }
+      }
+    },
     "Requests" : {
       "localizations" : {
         "zh-Hans" : {
@@ -1920,12 +2405,52 @@
         }
       }
     },
+    "Restore" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "恢复"
+          }
+        }
+      }
+    },
     "Restore Built-in List" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "恢复内置列表"
+          }
+        }
+      }
+    },
+    "Restore the Recovery Key" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "恢复恢复密钥"
+          }
+        }
+      }
+    },
+    "Restore the recovery key only if a handover to another keeper was cut short and this device says it lost its key." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只有在移交管理设备的过程被中断、且这台设备提示丢失密钥时，才需要恢复。"
+          }
+        }
+      }
+    },
+    "Revoke" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "撤销"
           }
         }
       }
@@ -2050,6 +2575,16 @@
         }
       }
     },
+    "Service" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "服务"
+          }
+        }
+      }
+    },
     "Set up Burrow in its main window first." : {
       "localizations" : {
         "zh-Hans" : {
@@ -2090,6 +2625,36 @@
         }
       }
     },
+    "Share Mailbox Link" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分享信箱链接"
+          }
+        }
+      }
+    },
+    "Share a photo or a thought with your friends. Moments stay for 30 days." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "和好友分享一张照片或一个想法。动态保留 30 天。"
+          }
+        }
+      }
+    },
+    "Shared a moment." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "发布了一条动态。"
+          }
+        }
+      }
+    },
     "Show Linking Code" : {
       "localizations" : {
         "zh-Hans" : {
@@ -2121,6 +2686,7 @@
       }
     },
     "Snail" : {
+      "extractionState" : "manual",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -2161,6 +2727,7 @@
       }
     },
     "Squirrel" : {
+      "extractionState" : "manual",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -2206,6 +2773,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "停止下载"
+          }
+        }
+      }
+    },
+    "Storage" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "存储空间"
+          }
+        }
+      }
+    },
+    "Subscribe in the ntfy App" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 ntfy App 中订阅"
           }
         }
       }
@@ -2350,6 +2937,16 @@
         }
       }
     },
+    "Topic" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "主题"
+          }
+        }
+      }
+    },
     "Try Again" : {
       "localizations" : {
         "zh-Hans" : {
@@ -2361,11 +2958,22 @@
       }
     },
     "Turtle" : {
+      "extractionState" : "manual",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "乌龟"
+          }
+        }
+      }
+    },
+    "Type the 24 words you wrote down when you created your identity." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "输入你创建身份时抄下的 24 个词。"
           }
         }
       }
@@ -2401,11 +3009,25 @@
       }
     },
     "Unicorn" : {
+      "extractionState" : "manual",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "独角兽"
+          }
+        }
+      }
+    },
+    "UnifiedPush" : {
+      "shouldTranslate" : false
+    },
+    "Unlike" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取消赞"
           }
         }
       }
@@ -2440,12 +3062,48 @@
         }
       }
     },
+    "Up to four public https addresses: ntfy, UnifiedPush, Gotify or a webhook. They are for this device only." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最多四个公开的 https 地址：ntfy、UnifiedPush、Gotify 或 Webhook。只对这台设备生效。"
+          }
+        }
+      }
+    },
     "Use an Animal Instead" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "改用动物头像"
+          }
+        }
+      }
+    },
+    "Used %lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Used %1$lld of %2$lld"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已使用 %lld/%lld 次"
+          }
+        }
+      }
+    },
+    "Used %lld times" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已使用 %lld 次"
           }
         }
       }
@@ -2500,12 +3158,53 @@
         }
       }
     },
+    "Wake Me Through ntfy" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通过 ntfy 唤醒我"
+          }
+        }
+      }
+    },
+    "Wake-up targets" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "唤醒目标"
+          }
+        }
+      }
+    },
+    "Webhook" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Webhook"
+          }
+        }
+      }
+    },
     "Whale" : {
+      "extractionState" : "manual",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "鲸鱼"
+          }
+        }
+      }
+    },
+    "What's happening?" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在想什么？"
           }
         }
       }
@@ -2516,6 +3215,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "关闭后，你在所有设备上对好友都显示为离线。你自己的设备之间仍然互相可见，消息也照常送达。"
+          }
+        }
+      }
+    },
+    "While Burrow is closed it can't hear your friends. With this on and the free ntfy app subscribed to your topic, a friend's device sends \"Something new in Burrow\" when they write to you. Keep the topic to yourself: anyone who knows it can ping you." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Burrow 关闭时收不到好友的消息。打开这个选项，并在免费的 ntfy App 里订阅你的主题后，好友给你发消息时，对方的设备会推送一条“Burrow 有新内容”。请不要把主题告诉别人：知道它的人都能给你发提醒。"
+          }
+        }
+      }
+    },
+    "Who sees it" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "谁可以看"
+          }
+        }
+      }
+    },
+    "Works for" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有效期"
+          }
+        }
+      }
+    },
+    "Works until %@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有效期至 %@"
           }
         }
       }
@@ -2663,10 +3402,29 @@
         }
       }
     },
+    "https://" : {
+      "shouldTranslate" : false
+    },
     "https://relay.example.org" : {
       "shouldTranslate" : false
     },
+    "ntfy" : {
+      "shouldTranslate" : false
+    },
     "wss://nostr.example.org" : {
+      "shouldTranslate" : false
+    },
+    "yourself" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自己"
+          }
+        }
+      }
+    },
+    "·" : {
       "shouldTranslate" : false
     },
     "🦔" : {

@@ -124,7 +124,7 @@ struct MomentCard: View {
             if !moment.comments.isEmpty {
                 VStack(alignment: .leading, spacing: 6) {
                     ForEach(moment.comments, id: \.self) { comment in
-                        (Text(name(comment.by)).bold() + Text("  ") + Text(comment.text))
+                        Text("\(Text(name(comment.by)).bold())  \(comment.text)")
                             .font(.callout)
                             .textSelection(.enabled)
                     }
