@@ -12,6 +12,7 @@ struct BurrowApp: App {
                 .environmentObject(circle)
                 .task { notifier.start(circle) }
                 .onChange(of: circle.unreadMessages, initial: true) { _, count in notifier.setBadge(count) }
+                .onChange(of: circle.ready, initial: true) { _, ready in if ready { notifier.askPermission() } }
         }
         .commands { BurrowCommands() }
 

@@ -21,6 +21,9 @@ final class Notifier: NSObject, Alerting, UNUserNotificationCenterDelegate {
         let reply = UNTextInputNotificationAction(identifier: Self.replyAction, title: String(localized: "Reply"), options: [],
                                                   textInputButtonTitle: String(localized: "Send"), textInputPlaceholder: String(localized: "Message"))
         center.setNotificationCategories([UNNotificationCategory(identifier: Self.messageCategory, actions: [reply], intentIdentifiers: [])])
+    }
+
+    func askPermission() {
         Task { _ = try? await center.requestAuthorization(options: [.alert, .sound, .badge]) }
     }
 

@@ -23,8 +23,8 @@ struct MeView: View {
                     }
                 }
                 VisibilitySection()
-                OwnCodeSection()
                 SettingsSections()
+                OwnCodeSection()
             }
             .formStyle(.grouped)
             .navigationTitle("Me")
