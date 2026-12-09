@@ -21,6 +21,7 @@ public final class FriendsCircle: Friends {
     public struct Joining: Equatable, Sendable {
         public var received = 0
         public var conversations: Set<String> = []
+        public var heard = false
     }
 
     public weak var alerting: Alerting?
@@ -77,6 +78,9 @@ public final class FriendsCircle: Friends {
         if case .history(let person, let added) = event, joining != nil {
             joining?.received += Int(added)
             joining?.conversations.insert(person)
+        }
+        if case .syncing(_, _, let messages) = event, let now = joining {
+            if messages == 0 && now.received == 0 { joining = nil } else { joining?.heard = true }
         }
         super.handle(event)
     }

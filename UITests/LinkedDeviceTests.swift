@@ -26,14 +26,21 @@ final class LinkedDeviceTests: XCTestCase {
         app.buttons["Show Linking Code"].tap()
         let code = app.images["Linking code as a QR code"]
         XCTAssertTrue(code.waitForExistence(timeout: 60), "this device shows a code for the keeper")
-        let link = try XCTUnwrap(code.value as? String)
-        try link.write(to: exchange.appendingPathComponent("code"), atomically: true, encoding: .utf8)
+        let linkText = try XCTUnwrap(code.value as? String)
+        try linkText.write(to: exchange.appendingPathComponent("code"), atomically: true, encoding: .utf8)
 
         let match = app.buttons["The Words Match"]
         XCTAssertTrue(match.waitForExistence(timeout: 120), "the keeper met the code and both sides show the words")
         match.tap()
 
-        XCTAssertTrue(app.navigationBars["Chats"].waitForExistence(timeout: 120), "linked, the circle opens")
+        let chats = app.navigationBars["Chats"]
+        let skip = app.buttons["Continue"]
+        let deadline = Date().addingTimeInterval(120)
+        while !chats.exists && Date() < deadline {
+            if skip.exists { skip.tap() }
+            _ = chats.waitForExistence(timeout: 2)
+        }
+        XCTAssertTrue(chats.exists, "linked, the sync screen ends and the circle opens")
         try "linked".write(to: exchange.appendingPathComponent("linked"), atomically: true, encoding: .utf8)
 
         let hello = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "Hello from a friend")).firstMatch

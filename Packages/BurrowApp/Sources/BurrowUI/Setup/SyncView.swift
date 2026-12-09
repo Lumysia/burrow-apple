@@ -56,8 +56,8 @@ struct SyncView: View {
         .onChange(of: circle.historySync == nil) { _, finished in
             if finished && joining.received > 0 { circle.joining = nil }
         }
-        .task(id: joining.received) {
-            let heard = joining.received > 0
+        .task(id: joining) {
+            let heard = joining.received > 0 || joining.heard
             try? await Task.sleep(for: heard ? Self.settled : Self.firstAnswer)
             guard !Task.isCancelled else { return }
             if heard { circle.joining = nil } else { withAnimation { unreachable = true } }

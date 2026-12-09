@@ -107,6 +107,15 @@ struct CircleTests {
         circle.handle(.history(person: "group-1", added: 2))
         #expect(circle.joining?.received == 5)
         #expect(circle.joining?.conversations == ["ana", "group-1"])
+        circle.handle(.syncing(device: "d", conversations: 1, messages: 4))
+        #expect(circle.joining?.heard == true, "an answer with more to come keeps the screen up")
+    }
+
+    @Test func anOtherDeviceWithNothingToSendEndsTheSyncScreen() {
+        let circle = circle()
+        circle.joining = FriendsCircle.Joining()
+        circle.handle(.syncing(device: "d", conversations: 0, messages: 0))
+        #expect(circle.joining == nil)
     }
 
     @Test func aRequestAlertsWithoutOpeningAChat() {
