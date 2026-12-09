@@ -32,7 +32,13 @@ retry "$burrow" profile "$work/friend" --name "Test Friend" > /dev/null
 invite=$("$burrow" invite "$work/keeper" | python3 -c 'import json,sys; print(json.load(sys.stdin)["invite"])')
 person=$(python3 -c 'import sys; print(sys.argv[1].split("/")[3])' "$invite")
 retry "$burrow" request "$work/friend" "$invite" > /dev/null
-friend=$(retry "$burrow" requests "$work/keeper" | python3 -c 'import json,sys; d=json.load(sys.stdin); print((d if isinstance(d, list) else d["requests"])[0]["person"])')
+friend=
+for _ in $(seq 1 60); do
+    friend=$("$burrow" requests "$work/keeper" | python3 -c 'import json,sys; print(next((r["from"] for r in json.load(sys.stdin)["requests"]), ""))')
+    [ -n "$friend" ] && break
+    sleep 2
+done
+[ -n "$friend" ] || { echo "e2e: the friend's request never reached the keeper" >&2; exit 1; }
 "$burrow" accept "$work/keeper" "$friend" > /dev/null
 
 simulator=$(xcrun simctl list devices available -j | python3 -c '
