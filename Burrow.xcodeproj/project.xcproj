@@ -47,7 +47,7 @@
         { "kind": "resources" }
       ],
       "package-product-members": [
-        { "product-name": "BurrowUI", "build-phase": "frameworks" }
+        { "product-name": "BurrowUI", "build-phase": { "build-phase": "frameworks" } }
       ],
       "build-settings": {
         "PRODUCT_NAME": "Burrow",
