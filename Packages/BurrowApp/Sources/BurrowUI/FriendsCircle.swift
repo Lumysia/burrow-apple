@@ -86,7 +86,6 @@ public final class FriendsCircle: Friends {
         if ready { joining = Joining() }
     }
 
-    /// Saved messages first, always there once this device has a person, then every other chat worth showing.
     public var visibleChats: [ChatConversation] {
         var saved: [ChatConversation] = []
         if let mine = savedMessages {
