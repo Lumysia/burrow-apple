@@ -10,6 +10,7 @@ struct NetworkView: View {
         Form {
             RelayListSection(relays: circle.relays, kind: .relay)
             RelayListSection(relays: circle.relays, kind: .board)
+            RelayListSection(relays: circle.relays, kind: .pkarr)
             MailboxesSection()
             Section {
                 Button {
@@ -73,7 +74,7 @@ private struct RelayListSection: View {
                     }
                 }
             }
-            TextField(kind == .relay ? "https://relay.example.org" : "wss://nostr.example.org", text: $adding)
+            TextField(placeholder, text: $adding)
                 .autocorrectionDisabled()
                 .onSubmit { add(anyway: false) }
             if let problem { Text(problem).font(.footnote).foregroundStyle(.red) }
@@ -81,16 +82,38 @@ private struct RelayListSection: View {
                 Button("Restore Built-in List") { Task { await circle.restoreRelays(kind) } }
             }
         } header: {
-            Text(kind == .relay ? "Relays" : "Boards")
+            Text(title)
         } footer: {
-            Text(kind == .relay
-                 ? "Relays carry traffic when two devices can't reach each other directly. This list is for this device only."
-                 : "Boards help your devices and friends find each other. Without any, the DHT still does.")
+            Text(note)
         }
         .confirmationDialog("Couldn't reach it", isPresented: unreachableShown, titleVisibility: .visible) {
             Button("Add Anyway") { add(anyway: true) }
         } message: {
             Text(unreachable ?? "")
+        }
+    }
+
+    private var placeholder: String {
+        switch kind {
+        case .relay: "https://relay.example.org"
+        case .board: "wss://nostr.example.org"
+        case .pkarr: "https://pkarr.example.org"
+        }
+    }
+
+    private var title: LocalizedStringKey {
+        switch kind {
+        case .relay: "Relays"
+        case .board: "Boards"
+        case .pkarr: "DHT Gateways"
+        }
+    }
+
+    private var note: LocalizedStringKey {
+        switch kind {
+        case .relay: "Relays carry traffic when two devices can't reach each other directly. This list is for this device only."
+        case .board: "Boards help your devices and friends find each other. Without any, the DHT still does."
+        case .pkarr: "Gateways reach the DHT over HTTPS, for networks where the DHT itself is blocked."
         }
     }
 
