@@ -10,20 +10,24 @@ struct MomentsView: View {
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                LazyVStack(spacing: 16) {
-                    ForEach(circle.moments) { moment in
-                        MomentCard(moment: moment)
-                    }
-                    if circle.momentsHaveEarlier {
-                        Button("Earlier Moments") { Task { await circle.loadEarlierMoments() } }
-                            .buttonStyle(.bordered)
-                    }
+            List {
+                ForEach(circle.moments) { moment in
+                    MomentCard(moment: moment)
+                        .frame(maxWidth: 640)
+                        .frame(maxWidth: .infinity)
+                        .listRowSeparator(.hidden)
+                        .listRowBackground(Color.clear)
+                        .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
                 }
-                .frame(maxWidth: 640)
-                .padding()
-                .frame(maxWidth: .infinity)
+                if circle.momentsHaveEarlier {
+                    Button("Earlier Moments") { Task { await circle.loadEarlierMoments() } }
+                        .buttonStyle(.bordered)
+                        .frame(maxWidth: .infinity)
+                        .listRowSeparator(.hidden)
+                        .listRowBackground(Color.clear)
+                }
             }
+            .listStyle(.plain)
             .overlay {
                 if circle.moments.isEmpty {
                     ContentUnavailableView {
@@ -57,10 +61,13 @@ extension FriendsCircle {
 struct MomentCard: View {
     @EnvironmentObject private var circle: FriendsCircle
     var moment: Moment
-    @State private var comment = ""
-    @State private var commenting = false
+    @State private var composing: Composing?
     @State private var deleting = false
-    @FocusState private var focused: Bool
+
+    private struct Composing: Identifiable {
+        let id = UUID()
+        var replyingTo: Moment.Comment?
+    }
 
     private var owner: Person? { moment.mine ? circle.me : circle.person(moment.owner) }
 
@@ -109,8 +116,7 @@ struct MomentCard: View {
                 }
                 .accessibilityLabel(liked ? "Unlike" : "Like")
                 Button {
-                    commenting.toggle()
-                    focused = commenting
+                    composing = Composing()
                 } label: {
                     Label("\(moment.comments.count)", systemImage: "bubble.left").foregroundStyle(.secondary)
                 }
@@ -124,43 +130,55 @@ struct MomentCard: View {
             if !moment.comments.isEmpty {
                 VStack(alignment: .leading, spacing: 6) {
                     ForEach(moment.comments, id: \.self) { comment in
-                        Text("\(Text(name(comment.by)).bold())  \(comment.text)")
-                            .font(.callout)
-                            .textSelection(.enabled)
+                        Button {
+                            composing = Composing(replyingTo: comment)
+                        } label: {
+                            Text("\(Text(name(comment.by)).bold())  \(comment.text)")
+                                .font(.callout)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .contentShape(.rect)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityHint("Reply")
+                        .contextMenu {
+                            Button("Reply", systemImage: "arrowshape.turn.up.left") { composing = Composing(replyingTo: comment) }
+                            Button("Copy", systemImage: "doc.on.doc") { Pasteboard.copy(comment.text) }
+                        }
                     }
                 }
                 .padding(10)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(.fill.quaternary, in: .rect(cornerRadius: 12))
             }
-            if commenting {
-                HStack {
-                    TextField("Add a comment", text: $comment)
-                        .textFieldStyle(.roundedBorder)
-                        .focused($focused)
-                        .onSubmit(send)
-                    Button("Send", systemImage: "arrow.up.circle.fill", action: send)
-                        .labelStyle(.iconOnly)
-                        .font(.title2)
-                        .disabled(comment.trimmingCharacters(in: .whitespaces).isEmpty)
-                }
-            }
         }
         .padding(16)
         .background(.background.secondary, in: .rect(cornerRadius: 22))
+        .buttonStyle(.borderless)
+        .contextMenu { actions }
+        .swipeActions(edge: .leading) {
+            Button("Comment", systemImage: "bubble.left") { composing = Composing() }.tint(.accentColor)
+        }
+        .swipeActions(edge: .trailing) {
+            if moment.mine {
+                Button("Delete", systemImage: "trash", role: .destructive) { deleting = true }
+            }
+        }
+        .sheet(item: $composing) { composing in
+            NewMomentView(mode: .comment(on: moment, replyingTo: composing.replyingTo))
+        }
         .confirmationDialog("Delete this moment?", isPresented: $deleting, titleVisibility: .visible) {
             Button("Delete Moment", role: .destructive) { Task { await circle.deleteMoment(moment) } }
         }
     }
 
-    private func name(_ id: String) -> String {
-        id == circle.me?.id ? String(localized: "You") : circle.displayName(of: id)
+    @ViewBuilder private var actions: some View {
+        Button("Comment", systemImage: "bubble.left") { composing = Composing() }
+        if moment.mine {
+            Button("Delete Moment", systemImage: "trash", role: .destructive) { deleting = true }
+        }
     }
 
-    private func send() {
-        let text = comment
-        comment = ""
-        commenting = false
-        Task { await circle.comment(on: moment, text) }
+    private func name(_ id: String) -> String {
+        id == circle.me?.id ? String(localized: "You") : circle.displayName(of: id)
     }
 }
