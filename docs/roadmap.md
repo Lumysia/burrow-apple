@@ -50,6 +50,7 @@ The app never creates an identity by itself: the first launch offers create, rec
 | Read receipts on or off (reciprocal) | `setReadReceipts` | Settings |
 | Attachments download with progress, pause and resume, cancel | `download`, `chatTransfers` | Chat |
 | Earlier messages page in | `loadEarlier` | Chat |
+| Saved messages: a chat with yourself on all your own devices, pinned at the top of the list | upstream (in progress in Burrow) | Chats |
 
 ## Groups
 

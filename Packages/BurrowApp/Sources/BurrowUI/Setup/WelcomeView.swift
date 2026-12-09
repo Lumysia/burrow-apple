@@ -88,7 +88,7 @@ struct CreateView: View {
     }
 
     private func create() {
-        Task { await circle.create(name: name) }
+        Task { await circle.createIdentity(name: name) }
     }
 }
 

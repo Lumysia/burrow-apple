@@ -28,6 +28,14 @@ public final class FriendsCircle: Friends {
 
     static let hiddenKey = "circle.hidden"
 
+    public static var appDeviceLabel: String { String(localized: "Burrow on \(deviceLabel)") }
+
+    public func createIdentity(name: String) async {
+        await create(name: name)
+        guard let mine = devices.first(where: \.this), mine.label != Self.appDeviceLabel else { return }
+        await renameDevice(mine.device, label: Self.appDeviceLabel)
+    }
+
     public var hidden: Bool { setting(Self.hiddenKey) == "1" }
 
     public func setHidden(_ hidden: Bool) {

@@ -3,7 +3,7 @@ import BurrowModel
 
 struct LinkThisDeviceView: View {
     @EnvironmentObject private var circle: FriendsCircle
-    @State private var name = FriendsCircle.deviceLabel
+    @State private var name = FriendsCircle.appDeviceLabel
     @State private var started = false
 
     var body: some View {
