@@ -53,6 +53,7 @@ struct ChatsView: View {
             if let conversation = router.conversation {
                 ChatView(conversation: conversation)
                     .id(conversation)
+                    .detailPage()
             } else {
                 ContentUnavailableView("Choose a Chat", systemImage: "bubble.left.and.bubble.right")
             }

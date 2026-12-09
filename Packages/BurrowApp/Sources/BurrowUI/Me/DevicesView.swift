@@ -32,7 +32,7 @@ struct DevicesView: View {
             if circle.keeper {
                 Section {
                     Button("Add a Device", systemImage: "plus") { router.sheet = .addDevice("") }
-                    NavigationLink("Restore the Recovery Key") { RestoreRootView() }
+                    PageLink("Restore the Recovery Key") { RestoreRootView() }
                 } footer: {
                     Text("Restore the recovery key only if a handover to another keeper was cut short and this device says it lost its key.")
                 }

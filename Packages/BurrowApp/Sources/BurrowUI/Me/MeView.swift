@@ -9,7 +9,7 @@ struct MeView: View {
         NavigationStack {
             Form {
                 Section {
-                    NavigationLink {
+                    PageLink {
                         ProfileEditor()
                     } label: {
                         HStack(spacing: 14) {
@@ -49,15 +49,15 @@ struct SettingsSections: View {
 
     var body: some View {
         Section {
-            NavigationLink { DevicesView() } label: {
+            PageLink { DevicesView() } label: {
                 Label("Devices", systemImage: "laptopcomputer.and.iphone")
                     .badge(circle.devices.count)
             }
-            NavigationLink { NotificationsView() } label: { Label("Notifications", systemImage: "bell.badge") }
-            NavigationLink { PrivacyView() } label: { Label("Privacy", systemImage: "hand.raised") }
-            NavigationLink { NetworkView() } label: { Label("Network", systemImage: "network") }
-            NavigationLink { StorageView() } label: { Label("Storage", systemImage: "internaldrive") }
-            NavigationLink { AboutView() } label: { Label("About", systemImage: "info.circle") }
+            PageLink { NotificationsView() } label: { Label("Notifications", systemImage: "bell.badge") }
+            PageLink { PrivacyView() } label: { Label("Privacy", systemImage: "hand.raised") }
+            PageLink { NetworkView() } label: { Label("Network", systemImage: "network") }
+            PageLink { StorageView() } label: { Label("Storage", systemImage: "internaldrive") }
+            PageLink { AboutView() } label: { Label("About", systemImage: "info.circle") }
         }
     }
 }

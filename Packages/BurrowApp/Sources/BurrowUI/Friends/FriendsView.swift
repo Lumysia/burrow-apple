@@ -79,7 +79,7 @@ struct FriendsView: View {
         } detail: {
             NavigationStack {
                 if let id = router.friend, let person = circle.person(id) {
-                    FriendDetailView(person: person).id(id)
+                    FriendDetailView(person: person).id(id).detailPage()
                 } else {
                     ContentUnavailableView("Choose a Friend", systemImage: "person.2")
                 }
