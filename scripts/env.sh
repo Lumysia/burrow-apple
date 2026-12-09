@@ -3,7 +3,7 @@
 #   BUILD_CAP_GB        size cap of the build folder (default 40 on another disk, 12 in the checkout)
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 [ -f "$root/.local/settings.sh" ] && source "$root/.local/settings.sh"
-export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+export PATH="$HOME/.cargo/bin:$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
 mkdir -p "$root/build"
 if [ -n "${EXTERNAL_BUILD_DIR:-}" ] && mkdir -p "$EXTERNAL_BUILD_DIR" 2> /dev/null && [ -w "$EXTERNAL_BUILD_DIR" ]; then
     ln -sfn "$EXTERNAL_BUILD_DIR" "$root/build/external"

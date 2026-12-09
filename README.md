@@ -12,7 +12,14 @@ scripts/test.sh            # package tests, then the UI flow tests on a simulato
 scripts/build.sh macos     # or ios, sim
 ```
 
-Signing for your own devices goes in an untracked `Config/Local.xcconfig` (see `Config/Local.xcconfig.example`). `scripts/install.sh` builds a release and installs it into `/Applications` and onto the connected devices listed in `.local/settings.sh` (`DEVICES="<udid> ..."`).
+Signing for your own devices goes in an untracked `Config/Local.xcconfig` (see `Config/Local.xcconfig.example`) when you build in Xcode. `scripts/install.sh` builds a release, signs it with `scripts/sign-ios.sh` (a `.p12` and a provisioning profile, no keychain, so it also works over SSH; needs [rcodesign](https://github.com/indygreg/apple-platform-rs)) and installs it into `/Applications` and onto the connected devices listed in the untracked `.local/settings.sh`:
+
+```sh
+DEVICES="<udid> <udid>"
+SIGNING_P12=/path/to/development.p12
+SIGNING_P12_PASSWORD_FILE=/path/to/password
+SIGNING_PROFILE=/path/to/profile.mobileprovision
+```
 
 ## Licence
 

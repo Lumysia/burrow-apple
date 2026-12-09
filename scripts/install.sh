@@ -17,8 +17,9 @@ for target in $targets; do
             ;;
         ios)
             [ -n "${DEVICES:-}" ] || { echo "install: no DEVICES set in .local/settings.sh" >&2; exit 2; }
-            "$root/scripts/build.sh" ios Release
+            "$root/scripts/build.sh" ios Release CODE_SIGNING_ALLOWED=NO
             app="$build/dd-ios/Build/Products/Release-iphoneos/Burrow.app"
+            "$root/scripts/sign-ios.sh" "$app"
             listing=$(mktemp)
             xcrun devicectl list devices --json-output "$listing" > /dev/null
             for udid in $DEVICES; do
