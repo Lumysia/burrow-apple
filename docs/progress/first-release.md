@@ -9,19 +9,19 @@ Goal: the native Burrow app for iPhone, iPad and Mac with every capability in `d
 
 ## Done
 
-- Roadmap inventory (`docs/roadmap.md`), decisions, architecture, queue, README, CHANGELOG, CI, dependabot, devcontainer.
-- Project: Xcode 27.2 JSON project (`Burrow.xcodeproj/project.xcproj`) with synchronized folders `App/` and `UITests/`; reads in `xcodebuild -list`.
-- Burrow pin `BURROW_VERSION` (v0.39.0); `scripts/burrow.sh` built it on the Mac (macos, ios, ios-sim slices).
-- Milestone 1 screens written (branch `feat/first-release`): welcome (create, link, recover), recovery phrase, chats with composer, attachments, edit, unsend, delete, delivery and read state, friends with requests, detail, add by code and invite link, groups with members and roles, profile editor, devices with linking, privacy, network with relays and network check, search, notifications with reply, multiple windows, menu commands.
-- Keychain-free device signing (`scripts/sign-ios.sh`, rcodesign) since an SSH session has no keychain.
+- Roadmap inventory, decisions, architecture, queue, README, CHANGELOG, CI, dependabot, devcontainer.
+- Project: Xcode 27.2 JSON project with synchronized folders; arm64 only on Mac and simulator (Burrow's slices).
+- Branch `feat/first-release` (milestone 1, pinned to Burrow v0.39.0): every milestone-1 screen; Mac and simulator builds succeed; 12 package tests pass; string catalog with Simplified Chinese (272 keys, all user-facing ones translated).
+- Branch `feat/moments-replies` (on top of it): moments, replies, invite links, ntfy wake-ups, storage, mailboxes, recovery key restore. Needs the Burrow release below.
+- Burrow branch `feat/model-moments-reply` rebased on v0.40.0 (BurrowModel: replies, moments, invites, mailboxes, push targets, storage cap, restoreRoot); to be released as v0.41.0.
 
 ## In flight
 
-- First Mac build and package tests (milestone 1 code).
-- Burrow branch `feat/model-moments-reply` (BurrowModel: replies, moments, invites, mailboxes, push targets, storage cap, restoreRoot), to be tested against the v0.39.0 binaries, then released as v0.40.0.
-- App code for those (stashed on the working copy until the pin moves): moments tab and composer, reply in chats, invite links, notifications (ntfy), storage, mailboxes, restoring the recovery key.
+- UI flow test (first launch, create identity) with screenshots on the simulator: first run failed because the welcome choices read as title plus detail; fixed, rerunning.
+- Burrow v0.40.0 binaries building on the Mac, then BurrowModel tests of the branch against them.
 
 ## Next
 
-- Fix the first build's errors, screenshots on the simulator and the Mac, string catalog with Simplified Chinese, install milestone 1.
-- Release Burrow v0.40.0, move the pin, land the stashed screens, install again.
+- Screenshots looked at, then install milestone 1.
+- Release Burrow v0.41.0, pin it, build `feat/moments-replies` against it, sync new strings into the catalog with translations, test, install.
+- Two-person check with the `burrow` command-line program as a friend: request, accept, message both ways, reply, attachment.
