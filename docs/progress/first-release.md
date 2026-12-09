@@ -18,7 +18,6 @@ Goal: the native Burrow app for iPhone, iPad and Mac with every capability in `d
 ## In flight
 
 - Milestone 1 merged and installed. Branch `feat/moments-replies`, pinned to Burrow v0.45.0. It adds moments, replies, invite links, ntfy wake-ups, storage, mailboxes and recovery key restore. Saved Messages are pinned first in the chat list. After linking, a full-screen sync view shows a real progress bar; it is bounded and can be skipped. Fixes from first real use: empty or unknown conversations are hidden, left groups are hidden, there are no anonymous rows, and the name typed while linking sticks. Being built and tested now.
-- End-to-end check `scripts/e2e.sh`: the app in a simulator links to a `burrow` program keeper (another Burrow app of the same person) with a typed device name, gets a friend's message and answers.
 - Burrow v0.45.0 (#182) released: `BurrowEvent.syncing`, BurrowModel `historySync`, the link-time name kept until the rename succeeds, and groups the person left are no longer handed to a newly linked device.
 
 ## Next

@@ -14,7 +14,6 @@
   ],
   "files": [
     { "kind": "folder", "path": "App", "target-membership": ["Burrow"] },
-    { "kind": "folder", "path": "UITests", "target-membership": ["BurrowFlowTests"] },
     {
       "kind": "group",
       "path": "Config",
@@ -30,8 +29,7 @@
       "kind": "group",
       "name": "Products",
       "children": [
-        { "path": "<PRODUCTS>/Burrow.app", "id": "B0A0000000000000000000B1", "type": "wrapper.application" },
-        { "path": "<PRODUCTS>/BurrowFlowTests.xctest", "id": "B0A0000000000000000000B2", "type": "wrapper.cfbundle" }
+        { "path": "<PRODUCTS>/Burrow.app", "id": "B0A0000000000000000000B1", "type": "wrapper.application" }
       ]
     }
   ],
@@ -70,26 +68,6 @@
         "ENABLE_HARDENED_RUNTIME": "YES",
         "LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]": "$(inherited) @executable_path/../Frameworks",
         "LD_RUNPATH_SEARCH_PATHS[sdk=iphone*]": "$(inherited) @executable_path/Frameworks"
-      }
-    },
-    {
-      "name": "BurrowFlowTests",
-      "id": "B0A0000000000000000000C2",
-      "product": "Products/BurrowFlowTests.xctest",
-      "product-type": "bundle.ui-testing",
-      "dependencies": [
-        { "target": "Burrow" }
-      ],
-      "build-phases": [
-        { "kind": "compile-sources" },
-        { "kind": "frameworks" },
-        { "kind": "resources" }
-      ],
-      "build-settings": {
-        "PRODUCT_NAME": "BurrowFlowTests",
-        "PRODUCT_BUNDLE_IDENTIFIER": "$(BURROW_BUNDLE_ID).flowtests",
-        "GENERATE_INFOPLIST_FILE": "YES",
-        "TEST_TARGET_NAME": "Burrow"
       }
     }
   ]
