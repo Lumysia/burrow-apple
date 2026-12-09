@@ -105,7 +105,7 @@ struct OwnCodeSection: View {
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, 8)
-            NavigationLink { InvitesView() } label: {
+            PageLink { InvitesView() } label: {
                 Label("Invite Links", systemImage: "link")
             }
         } header: {
