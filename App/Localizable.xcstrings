@@ -731,6 +731,26 @@
         }
       }
     },
+    "Clear History" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "清空记录"
+          }
+        }
+      }
+    },
+    "Clear Saved Messages on all your devices?" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要在你的所有设备上清空收藏的消息吗？"
+          }
+        }
+      }
+    },
     "Clear this conversation on all your devices?" : {
       "localizations" : {
         "zh-Hans" : {

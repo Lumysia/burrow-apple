@@ -15,7 +15,11 @@ struct ChatsView: View {
                         .tag(chat.person)
                         .contextMenu { menu(for: chat) }
                         .swipeActions(edge: .trailing) {
-                            Button("Delete", systemImage: "trash", role: .destructive) { clearing = chat.person }
+                            if circle.isSavedMessages(chat.person) {
+                                Button("Clear History", systemImage: "eraser", role: .destructive) { clearing = chat.person }
+                            } else {
+                                Button("Delete", systemImage: "trash", role: .destructive) { clearing = chat.person }
+                            }
                         }
                         .swipeActions(edge: .leading) {
                             if let friend = circle.person(chat.person) {
@@ -44,8 +48,9 @@ struct ChatsView: View {
             }
             .refreshable { await circle.refreshNow() }
             .overlay(alignment: .bottom) { ReachingBanner() }
-            .confirmationDialog("Delete this conversation on all your devices?", isPresented: clearingShown, titleVisibility: .visible) {
-                Button("Delete Conversation", role: .destructive) {
+            .confirmationDialog(clearingSaved ? "Clear Saved Messages on all your devices?" : "Delete this conversation on all your devices?",
+                                isPresented: clearingShown, titleVisibility: .visible) {
+                Button(clearingSaved ? "Clear History" : "Delete Conversation", role: .destructive) {
                     if let clearing { Task { await circle.clearConversation(clearing) } }
                 }
             }
@@ -70,8 +75,14 @@ struct ChatsView: View {
         if let friend = circle.person(chat.person), !circle.list.friends.contains(where: { $0.id == friend.id }) {
             Button("Block", systemImage: "hand.raised", role: .destructive) { Task { await circle.perform(.block, on: friend) } }
         }
-        Button("Delete Conversation", systemImage: "trash", role: .destructive) { clearing = chat.person }
+        if circle.isSavedMessages(chat.person) {
+            Button("Clear History", systemImage: "eraser", role: .destructive) { clearing = chat.person }
+        } else {
+            Button("Delete Conversation", systemImage: "trash", role: .destructive) { clearing = chat.person }
+        }
     }
+
+    private var clearingSaved: Bool { clearing.map(circle.isSavedMessages) ?? false }
 
     private var clearingShown: Binding<Bool> {
         Binding(get: { clearing != nil }, set: { if !$0 { clearing = nil } })
