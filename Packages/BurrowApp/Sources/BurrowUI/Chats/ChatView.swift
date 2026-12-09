@@ -15,7 +15,7 @@ struct ChatView: View {
     private var group: ChatGroup? { circle.group(conversation) }
     private var writeNote: LocalizedStringKey {
         if let group { return group.role == nil ? "You are no longer in this group." : "You can read this group but not write in it." }
-        if conversation.hasPrefix(FriendsCircle.groupPrefix) {
+        if conversation.hasPrefix(Friends.groupConversationPrefix) {
             return "This group hasn't reached this device yet. It arrives when your keeper device is online together with this one."
         }
         return "You can't write here: you are not friends."

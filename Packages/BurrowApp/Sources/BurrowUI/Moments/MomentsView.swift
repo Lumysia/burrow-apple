@@ -87,14 +87,6 @@ struct MomentCard: View {
                     .font(.caption).foregroundStyle(.secondary)
                 }
                 Spacer()
-                if moment.mine {
-                    Menu("More", systemImage: "ellipsis") {
-                        Button("Delete Moment", systemImage: "trash", role: .destructive) { deleting = true }
-                    }
-                    .labelStyle(.iconOnly)
-                    .menuStyle(.button)
-                    .buttonStyle(.borderless)
-                }
             }
             if !moment.text.isEmpty {
                 Text(moment.text).textSelection(.enabled)

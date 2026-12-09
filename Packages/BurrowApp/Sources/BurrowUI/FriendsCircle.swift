@@ -91,26 +91,19 @@ public final class FriendsCircle: Friends {
     }
 
     public var visibleChats: [ChatConversation] {
-        var saved: [ChatConversation] = []
-        if let mine = savedMessages {
-            saved = [chatList.first { $0.person == mine } ?? ChatConversation(person: mine, unread: 0, last: nil, muted: false)]
-        }
-        return saved + chatList.filter { chat in
-            guard !isSavedMessages(chat.person) else { return false }
-            guard chat.person.hasPrefix(Self.groupPrefix) else { return chat.last != nil }
-            guard let group = group(chat.person) else { return chat.last != nil }
-            return group.role != nil
-        }
+        guard let mine = savedMessages, !listedChats.contains(where: { $0.person == mine }) else { return listedChats }
+        return [ChatConversation(person: mine, unread: 0, last: nil, muted: false)] + listedChats
     }
 
     public func title(of conversation: String) -> String {
-        if isSavedMessages(conversation) { return String(localized: "Saved Messages") }
-        if let group = group(conversation) { return group.name }
-        if conversation.hasPrefix(Self.groupPrefix) { return String(localized: "A group not on this device yet") }
-        return displayName(of: conversation)
+        switch chatTitle(of: conversation) {
+        case .savedMessages: String(localized: "Saved Messages")
+        case .group(let name): name
+        case .groupNotHere: String(localized: "A group not on this device yet")
+        case .person(let name): name
+        case .stranger(let code): String(localized: "Not a friend · \(code)")
+        }
     }
-
-    public static let groupPrefix = "group-"
 
     public func refreshNow() async {
         let work = Task { await reload() }
@@ -170,8 +163,7 @@ public final class FriendsCircle: Friends {
 
     public func displayName(of id: String) -> String {
         if let person = person(id) { return person.displayName }
-        let code = (try? personFriendCode(id: id)).map { String($0.prefix(9)) } ?? String(id.prefix(8))
-        return String(localized: "Not a friend · \(code)")
+        return title(of: id)
     }
 
     public nonisolated static func preview(text: String, attachments mimes: [String]) -> String {
