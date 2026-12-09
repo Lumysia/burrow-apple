@@ -10,7 +10,10 @@ stamp="$place/.built"
 if [ ! -f "$stamp" ] || [ "$(cat "$stamp")" != "$platforms" ]; then
     rm -rf "$place"
     mkdir -p "$build/burrow"
-    git clone --quiet --depth 1 --branch "$pin" https://github.com/Lumysia/burrow.git "$place"
+    for attempt in 1 2 3 4 5; do
+        git clone --quiet --depth 1 --branch "$pin" https://github.com/Lumysia/burrow.git "$place" && break
+        rm -rf "$place"; [ "$attempt" = 5 ] && exit 1; sleep 10
+    done
     (cd "$place" && CARGO_TARGET_DIR="$build/cargo" APPLE_PLATFORMS="$platforms" ./apple.sh)
     echo "$platforms" > "$stamp"
 fi
